@@ -6,12 +6,12 @@ GIMP 3 と Python で、くり返しの画像作業を自動化するマガジ�
 
 ## どの版を使うか
 
-記事には「この回は `v0.125.0` を使います」のように、タグの名前が書いてあります。
+記事には「この回は `v0.125.2` を使います」のように、タグの名前が書いてあります。
 
 ダウンロードは、そのタグのZIPからにしてください。`main` は、あとから中身が変わることがあります。タグなら、記事を書いたときのコードのままです。
 
-- まとめてダウンロード: https://github.com/biliotech-dev/gimp3-python-magazine/archive/refs/tags/v0.125.0.zip
-- ブラウザで中を見る: https://github.com/biliotech-dev/gimp3-python-magazine/tree/v0.125.0
+- まとめてダウンロード: https://github.com/biliotech-dev/gimp3-python-magazine/archive/refs/tags/v0.125.2.zip
+- ブラウザで中を見る: https://github.com/biliotech-dev/gimp3-python-magazine/tree/v0.125.2
 
 ## フォルダの中身
 
