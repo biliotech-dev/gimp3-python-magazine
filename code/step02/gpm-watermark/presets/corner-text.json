@@ -1,0 +1,9 @@
+{
+  "name": "右下に小さく文字",
+  "text": "© 2026 biliotech",
+  "position": "bottom-right",
+  "size": 4,
+  "opacity": 60,
+  "margin": 3,
+  "color": "#FFFFFF"
+}

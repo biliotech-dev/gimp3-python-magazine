@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "name": "年度の切りかえの例",
+  "fonts": [
+    {"from": "Sans-serif", "to": "Noto Sans CJK JP Regular"}
+  ],
+  "replace": [
+    {"find": "2025年度", "with": "2026年度"},
+    {"find": "春期講習", "with": "夏期講習"}
+  ],
+  "match_case": true,
+  "note": "フォントの名前は、自分のパソコンに入っているものに書きかえてください"
+}

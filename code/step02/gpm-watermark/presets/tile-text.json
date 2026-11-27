@@ -1,0 +1,10 @@
+{
+  "name": "全体に敷きつめ（切り取られにくい）",
+  "text": "SAMPLE",
+  "position": "tile",
+  "size": 6,
+  "opacity": 25,
+  "gap": 150,
+  "color": "#FFFFFF",
+  "output": {"format": "jpeg", "quality": 90, "suffix": "-wm"}
+}

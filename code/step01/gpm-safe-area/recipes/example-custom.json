@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "name": "自分で決めたセーフエリアの例",
+  "presets": [
+    {
+      "id": "my-vertical",
+      "label": "縦長の動画の表紙（自分で決めた値）",
+      "canvas": [1080, 1920],
+      "unit": "percent",
+      "safe": {"top": 15, "bottom": 30, "left": 8, "right": 15},
+      "note": "公式の数字ではありません。実際の画面で確かめて、自分で決めた値です"
+    }
+  ]
+}

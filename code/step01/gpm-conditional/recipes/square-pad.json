@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "name": "正方形にそろえる（余白は白）",
+  "rules": [
+    {"name": "小さすぎる（幅）", "when": {"max_width": 299}, "do": {"skip": true}},
+    {"name": "小さすぎる（高さ）", "when": {"max_height": 299}, "do": {"skip": true}},
+    {"name": "正方形", "when": {"orientation": "square"}, "do": {"long_edge": 1080}}
+  ],
+  "default": {"max_width": 1080, "max_height": 1080, "pad": true, "background": "#FFFFFF",
+              "allow_upscale": false, "format": "jpeg", "quality": 85, "suffix": "_1080"}
+}

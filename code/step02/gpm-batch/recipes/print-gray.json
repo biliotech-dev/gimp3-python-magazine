@@ -1,0 +1,8 @@
+{
+  "name": "配布用：白黒にして、少し明るく、PNG で",
+  "steps": [
+    {"do": "grayscale"},
+    {"do": "adjust", "kind": "brightness", "strength": 10}
+  ],
+  "output": {"format": "png"}
+}

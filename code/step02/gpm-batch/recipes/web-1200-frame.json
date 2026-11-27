@@ -1,0 +1,8 @@
+{
+  "name": "Web 用：長い辺 1200 に縮めてから、白い枠 16px",
+  "steps": [
+    {"do": "resize", "long_edge": 1200},
+    {"do": "border", "px": 16, "color": "#FFFFFF"}
+  ],
+  "output": {"format": "jpeg", "quality": 85, "suffix": "-web"}
+}

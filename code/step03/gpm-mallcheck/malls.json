@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "malls": {
+    "rakuten": {
+      "label": "楽天市場（第 1 商品画像・SKU 画像）",
+      "checked": "2026-11-19",
+      "source": "https://www.rakuten.co.jp/ec/open/attention/pdf/disclosure/03_tempounei_guideline.pdf",
+      "text_max_pct": 20,
+      "grid": 10,
+      "frame": "none",
+      "background": "white_or_photo",
+      "animation": false,
+      "recommend": {
+        "min_side": 700,
+        "square": true,
+        "source": "https://service.rms.rakuten.co.jp/column/detail/26"
+      }
+    },
+    "amazon_main": {
+      "label": "Amazon（メイン画像）",
+      "checked": "2026-11-19",
+      "source": "https://sellercentral.amazon.co.jp/seller-forums/discussions/t/6cc08c6f-9a7f-4825-81e4-9cac34a166b1",
+      "text_max_pct": 0,
+      "grid": 10,
+      "frame": "none",
+      "background": "white",
+      "animation": false,
+      "min_long": 500,
+      "max_long": 10000
+    }
+  }
+}

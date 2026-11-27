@@ -1,0 +1,29 @@
+# 秘密情報（絶対にコミットしない）
+.env
+.env.*
+*.key
+*.pem
+secrets/
+*.secret
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# 生成物・大きなファイル
+artifacts/
+*.AppImage
+*.dmg
+*.exe
+squashfs-root/
+*.onnx
+*.pth
+*.safetensors
+
+# OS
+.DS_Store
+Thumbs.db
+/tests/step02/_scaffold_e2e_tmp/
+/tests/step03/_droplet_e2e_tmp/
