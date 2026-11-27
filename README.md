@@ -1,4 +1,4 @@
-# gimp-python-magazine
+# gimp3-python-magazine
 
 GIMP 3 と Python で、くり返しの画像作業を自動化するマガジンの、配布用コードです。
 
@@ -10,8 +10,8 @@ GIMP 3 と Python で、くり返しの画像作業を自動化するマガジ�
 
 ダウンロードは、そのタグのZIPからにしてください。`main` は、あとから中身が変わることがあります。タグなら、記事を書いたときのコードのままです。
 
-- まとめてダウンロード: https://github.com/biliotech-dev/gimp-python-magazine/archive/refs/tags/v0.125.0.zip
-- ブラウザで中を見る: https://github.com/biliotech-dev/gimp-python-magazine/tree/v0.125.0
+- まとめてダウンロード: https://github.com/biliotech-dev/gimp3-python-magazine/archive/refs/tags/v0.125.0.zip
+- ブラウザで中を見る: https://github.com/biliotech-dev/gimp3-python-magazine/tree/v0.125.0
 
 ## フォルダの中身
 
