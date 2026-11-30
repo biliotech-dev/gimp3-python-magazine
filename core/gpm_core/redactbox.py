@@ -9,7 +9,7 @@ from . import selectai as S
 
 MAX_PIXELS = 1_000_000
 MIN_BOX = 8
-NOTE = ("結果は目安です。この道具は OCR や個人情報の自動検出モデルを使いません。"
+NOTE = ("結果は目安です。このツールは OCR や個人情報の自動検出モデルを使いません。"
         "人が指定した枠だけを黒く塗りつぶしただけです。枠の外に個人情報が残っていないか、"
         "また元のレイヤーや履歴を残さずメタデータなしで書き出しているかを自分の目で確かめてください")
 
@@ -19,7 +19,7 @@ class RedactBoxError(ValueError):
 
 
 def refuse_real_model(path: Optional[str] = None) -> None:
-    """AI モデルや OCR 呼び出しはこの道具では動かさない。"""
+    """AI モデルや OCR 呼び出しはこのツールでは動かさない。"""
     S.refuse_real_model(path)
 
 

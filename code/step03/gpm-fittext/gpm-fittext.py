@@ -116,7 +116,7 @@ class FitText(Gimp.PlugIn):
         procedure.set_sensitivity_mask(Gimp.ProcedureSensitivityMask.DRAWABLE)
         procedure.set_image_types("*")
         procedure.set_menu_label("枠に合わせた文字...")
-        procedure.add_menu_path("<Image>/Layer/GPM")       # 新しいレイヤーを足す道具は「レイヤー」（DESIGN のメニューの決まり）
+        procedure.add_menu_path("<Image>/Layer/GPM")       # 新しいレイヤーを足すツールは「レイヤー」（DESIGN のメニューの決まり）
         procedure.set_documentation("文字レイヤーの文字を、選択範囲の四角に収まる大きさで折り返して、上に新しい文字レイヤーを足します",
                                     "元の文字レイヤーと選択範囲は変えません。", None)
         procedure.set_attribution("GPM", "GPM", "2026")

@@ -32,7 +32,7 @@ COLORS = (
     (40, 120, 140),
 )
 
-NOTE = ("結果は目安です。この道具は外の描画ライブラリを使っていません。"
+NOTE = ("結果は目安です。このツールは外の描画ライブラリを使っていません。"
         "決めた値を、画素の棒や線や扇に置いただけです。"
         "印刷用のきれいな図ではありません。最後は、自分の目で確かめてください")
 
@@ -56,7 +56,7 @@ def refuse_real_model(path: Optional[str] = None) -> None:
 
 
 def refuse_lib() -> None:
-    raise ChartPixError("この道具は、matplotlib などの外の描画ライブラリを使いません。画素で描きます")
+    raise ChartPixError("このツールは、matplotlib などの外の描画ライブラリを使いません。画素で描きます")
 
 
 def naive_lib(queued: List[str]) -> None:

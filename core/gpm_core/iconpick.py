@@ -21,7 +21,7 @@ MAX_QUERY = 40
 MAX_BYTES = 1_000_000
 MAX_PIXELS = 1_000_000
 
-NOTE = ("結果は目安です。この道具はネットから図形を取りません。"
+NOTE = ("結果は目安です。このツールはネットから図形を取りません。"
         "手元のフォルダの直下にある PNG を、名前で探しただけです。"
         "ライセンスの適否は判断していません。最後は、自分の目と権利の表示を確かめてください")
 
@@ -36,7 +36,7 @@ def refuse_real_model(path: Optional[str] = None) -> None:
 
 
 def refuse_net() -> None:
-    raise IconPickError("この道具は、ネットから図形を取りません。手元のフォルダにある PNG だけを探します")
+    raise IconPickError("このツールは、ネットから図形を取りません。手元のフォルダにある PNG だけを探します")
 
 
 def naive_would_fetch(url: str, queued: List[str]) -> None:
@@ -59,7 +59,7 @@ def check_dir(path) -> Path:
     if path is None or str(path).strip() == "":
         raise IconPickError("探すフォルダを選んでください")
     if str(path).lower().startswith(("http://", "https://", "ftp://")):
-        raise IconPickError("この道具は、ネットの場所からはフォルダを開きません。手元のフォルダを選んでください")
+        raise IconPickError("このツールは、ネットの場所からはフォルダを開きません。手元のフォルダを選んでください")
     p = Path(path)
     if p.is_symlink() or not p.is_dir():
         raise IconPickError("探す場所は、リンクではない、ふつうのフォルダを選んでください")

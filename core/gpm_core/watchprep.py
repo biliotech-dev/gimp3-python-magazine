@@ -15,7 +15,7 @@ from . import selectai as S
 MAX_FILES = 20
 MAX_BYTES = 1_000_000
 MAX_LEDGER_BYTES = 65_536
-NOTE = ("結果は目安です。この道具は常駐してフォルダを見張りません（watchdog 等も使わない）。"
+NOTE = ("結果は目安です。このツールは常駐してフォルダを見張りません（watchdog 等も使わない）。"
         "選んだ入力フォルダの PNG を 1 回分だけ別フォルダへ控え書き出ししただけです。"
         "元のフォルダのファイルは消さず、書き換えもしません。最後は、自分の目で確かめてください")
 
@@ -25,7 +25,7 @@ class WatchPrepError(ValueError):
 
 
 def refuse_real_model(path: Optional[str] = None) -> None:
-    """AI モデルや常駐サービスはこの道具では動かさない。"""
+    """AI モデルや常駐サービスはこのツールでは動かさない。"""
     S.refuse_real_model(path)
 
 

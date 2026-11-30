@@ -17,7 +17,7 @@ MARGIN = 28
 INK = (40, 40, 40)
 SWATCH = 10
 
-NOTE = ("結果は目安です。この道具は自動の仕様書ではありません。"
+NOTE = ("結果は目安です。このツールは自動の仕様書ではありません。"
         "選んだレイヤーの幅と高さと、中央の画素の色を、寸法線と注記にしただけです。"
         "最後は、自分の目で確かめてください")
 
@@ -41,7 +41,7 @@ def refuse_real_model(path: Optional[str] = None) -> None:
 
 
 def refuse_spec() -> None:
-    raise DimNoteError("この道具は、自動の仕様書にはなりません。寸法線と色の注記を足すだけです")
+    raise DimNoteError("このツールは、自動の仕様書にはなりません。寸法線と色の注記を足すだけです")
 
 
 def naive_write_source(path: str, touched: List[str]) -> None:

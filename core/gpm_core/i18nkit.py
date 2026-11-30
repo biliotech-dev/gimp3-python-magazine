@@ -18,7 +18,7 @@ MAX_MSGS = 500
 MAX_MSG_LEN = 500
 FUNC_NAMES = ("_", "gettext", "N_")
 LANG_RE = re.compile(r"^[a-z]{2,3}(_[A-Z]{2})?$")
-NOTE = ("結果は目安です。この道具はプラグインを実行せず、機械翻訳もしません。"
+NOTE = ("結果は目安です。このツールはプラグインを実行せず、機械翻訳もしません。"
         "訳は人が入れ、できあがった .po は翻訳した人と一緒に読み直してください")
 
 
@@ -27,7 +27,7 @@ class I18nKitError(ValueError):
 
 
 def refuse_real_model(path: Optional[str] = None) -> None:
-    """AI の翻訳モデルや外部の翻訳 API はこの道具では呼ばない。"""
+    """AI の翻訳モデルや外部の翻訳 API はこのツールでは呼ばない。"""
     S.refuse_real_model(path)
 
 

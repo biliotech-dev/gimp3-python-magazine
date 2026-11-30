@@ -125,7 +125,7 @@ class ScreenTone(Gimp.PlugIn):
         procedure.set_sensitivity_mask(Gimp.ProcedureSensitivityMask.DRAWABLE)
         procedure.set_image_types("*")
         procedure.set_menu_label("スクリーントーンにする（網点）...")
-        procedure.add_menu_path("<Image>/Layer/GPM")        # 新しいレイヤーを足す道具は「レイヤー」（DESIGN のメニューの決まり）
+        procedure.add_menu_path("<Image>/Layer/GPM")        # 新しいレイヤーを足すツールは「レイヤー」（DESIGN のメニューの決まり）
         procedure.set_documentation("選んだレイヤーの複製を、線数と角度を決めた網点にします",
                                     "もとのレイヤーは変えません。ファイルは書きません。", None)
         procedure.set_attribution("GPM", "GPM", "2026")

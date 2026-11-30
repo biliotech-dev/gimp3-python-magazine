@@ -12,7 +12,7 @@ from typing import List, Optional, Tuple
 from . import selectai as S
 
 MAX_PIXELS = 1_000_000
-NOTE = ("結果は目安です。この道具は四隅を自動では探さず、文字も読みません。"
+NOTE = ("結果は目安です。このツールは四隅を自動では探さず、文字も読みません。"
         "スキャンアプリにはなりません。深い影や、光の反射は残ることがあります。"
         "最後は、自分の目で確かめてください")
 
@@ -35,7 +35,7 @@ def refuse_real_model(path: Optional[str] = None) -> None:
 
 
 def refuse_scan() -> None:
-    raise DocWhiteError("この道具は、スキャンアプリではありません。四隅は自動では探さず、文字も読みません")
+    raise DocWhiteError("このツールは、スキャンアプリではありません。四隅は自動では探さず、文字も読みません")
 
 
 def naive_threshold(data: bytes, w: int, h: int, cut: int = 128) -> bytes:

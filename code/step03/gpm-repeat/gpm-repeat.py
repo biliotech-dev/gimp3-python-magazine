@@ -126,7 +126,7 @@ class Repeat(Gimp.PlugIn):
                                        Gimp.ProcedureSensitivityMask.NO_DRAWABLES)
         procedure.set_image_types("*")
         procedure.set_menu_label("リピート柄を作る（ハーフドロップなど）...")
-        procedure.add_menu_path("<Image>/File/GPM")        # 新しい画像を開く道具は「ファイル」（DESIGN のメニューの決まり）
+        procedure.add_menu_path("<Image>/File/GPM")        # 新しい画像を開くツールは「ファイル」（DESIGN のメニューの決まり）
         procedure.set_documentation("いまの画像を 1 枚の柄として、ハーフドロップなどの柄の単位と、3×3 の確かめの画像を作ります",
                                     "もとの画像は変えません。新しい画像は保存しません。", None)
         procedure.set_attribution("GPM", "GPM", "2026")

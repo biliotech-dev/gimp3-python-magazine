@@ -10,13 +10,13 @@ from . import selectai as S
 
 MAX_BYTES = 65_536
 MAX_ITEMS = 20
-NOTE = ("結果は目安です。この道具は Notion API やトークンを使いません。"
+NOTE = ("結果は目安です。このツールは Notion API やトークンを使いません。"
         "手元へ書き出した JSON から見出し画像を作っただけです。"
         "最後は、自分の目で確かめてください")
 
 
 def refuse_real_model(path: Optional[str] = None) -> None:
-    """AI モデルや有料 API、外部呼び出しはこの道具では動かさない。"""
+    """AI モデルや有料 API、外部呼び出しはこのツールでは動かさない。"""
     S.refuse_real_model(path)
 
 

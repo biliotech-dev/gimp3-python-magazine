@@ -10,7 +10,7 @@ from . import selectai as S
 
 MAX_PIXELS = 1_000_000
 MIN_LAYERS, MAX_LAYERS = 2, 6
-NOTE = "結果は目安です。この道具は深さのモデルを動かしていません。位置も自動では合わせていません。各レイヤーでいちばんくっきりした画素を選んだだけです。最後は、自分の目で確かめてください"
+NOTE = "結果は目安です。このツールは深さのモデルを動かしていません。位置も自動では合わせていません。各レイヤーでいちばんくっきりした画素を選んだだけです。最後は、自分の目で確かめてください"
 
 
 class FocusStackError(ValueError):
@@ -37,7 +37,7 @@ def check_layers(sizes: Sequence[Tuple[int, int]]) -> Tuple[int, int]:
 
 
 def refuse_real_model(path: Optional[str] = None) -> None:
-    """深さのモデルや、外の重ね合わせの道具は使わない。"""
+    """深さのモデルや、外の重ね合わせのツールは使わない。"""
     S.refuse_real_model(path)
 
 

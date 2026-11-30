@@ -114,7 +114,7 @@ for t in lines:
 check(st == OK and "まだ足していません" in lines[0] and len(img.get_layers()) == 1, "見るだけのときは、レイヤーを足していない")
 menu = list(Gimp.get_pdb().lookup_procedure(PROC).get_menu_paths())
 print(f"    メニューの場所：{menu}")
-check(menu == ["<Image>/Layer/GPM"], "新しいレイヤーを足す道具なので、メニューは「レイヤー」")
+check(menu == ["<Image>/Layer/GPM"], "新しいレイヤーを足すツールなので、メニューは「レイヤー」")
 
 print("2回目：分ける（ぼかしの大きさは目安のまま）")
 st, lines = run(img, [layer], preview=False)
@@ -239,7 +239,7 @@ hp = rgb(hi)
 print(f"    見えている絵と元のちがい：いちばん大きいところ {d1[0]}/255、1 を超えてちがう画素 {d1[1]} 個")
 hx, hy = 120, round(HAIR[0][1] + (HAIR[1][1] - HAIR[0][1]) * 110 / 220)
 hair_hi = hp[(hy * W + hx) * 3:(hy * W + hx) * 3 + 3]
-print(f"    髪の毛のところの高い層：#{hair_hi.hex()}（この道具の高い層は #{rgb(high, hx, hy, 1, 1).hex()}）")
+print(f"    髪の毛のところの高い層：#{hair_hi.hex()}（このツールの高い層は #{rgb(high, hx, hy, 1, 1).hex()}）")
 t.delete()
 check(d1[0] > 1, "重ねても元にもどらなかった")
 

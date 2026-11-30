@@ -95,7 +95,7 @@ check(all(got) and names == ["0001.png", "0002.png", "0003.png", "0004.png", "00
       "XCF の横のフォルダに 0001〜0005。元の画像のレイヤーは変えていない")
 menus = [list(Gimp.get_pdb().lookup_procedure(p).get_menu_paths()) for p in (PROC_SNAP, PROC_EXPORT)]
 print(f"    メニューの場所：{menus}")
-check(menus == [["<Image>/File/GPM"], ["<Image>/File/GPM"]], "記録する道具も書き出す道具も「ファイル」")
+check(menus == [["<Image>/File/GPM"], ["<Image>/File/GPM"]], "記録するツールも書き出すツールも「ファイル」")
 sig = list(GObject.signal_list_names(Gimp.Image))
 print(f"    GIMP の画像（Gimp.Image）が、変わったことをプラグインに知らせるしくみ（シグナル）：{sig}")
 check(sig == [], "絵が変わるたびに呼ばれるしくみはない。記録は手で押す")
@@ -225,12 +225,12 @@ print(f"    終了コード：{r.returncode}・動画：{ss['width']}×{ss['heig
 print(f"    3 枚目（切りぬいたあと）の青い四角の幅：{nw4} 画素（元は 30 画素）")
 check(r.returncode == 0 and nw4 >= 55, "エラーなしで、切りぬいたあとの記録が横に 2 倍に伸びた")
 
-print("記事の画像：上はこの道具の動画、下はそのまま ffmpeg に渡した動画（失敗 3）の、どちらも 1〜4 枚目")
+print("記事の画像：上はこのツールの動画、下はそのまま ffmpeg に渡した動画（失敗 3）の、どちらも 1〜4 枚目")
 sheet = Gimp.Image.new(4 * 170 + 10, 2 * 130 + 20, Gimp.ImageBaseType.RGB)
 rect(sheet, "紙", "#eeeeee", 0, 0, sheet.get_width(), sheet.get_height())
 shots = OUT / "timelapse_photo"
 shots.mkdir(exist_ok=True)
-for row, (src, idxs, label) in enumerate(((BASE / "poster 100%-timelapse.mp4", (0, 1, 2, 3), "この道具"),
+for row, (src, idxs, label) in enumerate(((BASE / "poster 100%-timelapse.mp4", (0, 1, 2, 3), "このツール"),
                                           (SEQ / "out.mp4", (0, 1, 2, 3), "ffmpeg に直接"))):
     tmp = shots / f"row{row}"
     shutil.rmtree(tmp, ignore_errors=True)

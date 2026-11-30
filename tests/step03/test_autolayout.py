@@ -107,7 +107,7 @@ check(st == OK and "まだ動かしていません" in lines[0] and {n: outline(
       "見るだけのときは、帯も文字も動かしていない")
 menu = list(Gimp.get_pdb().lookup_procedure(PROC).get_menu_paths())
 print(f"    メニューの場所：{menu}")
-check(menu == ["<Image>/Image/GPM"], "開いている画像のレイヤーを動かす道具なので、メニューは「画像」")
+check(menu == ["<Image>/Image/GPM"], "開いている画像のレイヤーを動かすツールなので、メニューは「画像」")
 
 print("2回目：動かす（基準は真ん中、余白 左右 24・上下 12、高さをそろえる）")
 st, lines = run(img, [], scope="named", preview=False)

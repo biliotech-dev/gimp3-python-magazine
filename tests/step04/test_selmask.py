@@ -165,7 +165,7 @@ check(feath[5 * W + 5] > 0 and fine[5 * W + 5] == 0 and fine[16 * W + 16] == 255
       "均一なぼかしは四角の外まで薄く残り、色で整えると核は残り外側は残らない")
 
 print("失敗 2：外のライブラリ（pymatting）を入れようとした")
-print("    この道具の中には、pymatting も、そのほかの外のライブラリの読み込みもない")
+print("    このツールの中には、pymatting も、そのほかの外のライブラリの読み込みもない")
 src_text = Path(os.environ["GPM_REPO"], "code/step04/gpm-selmask/gpm-selmask.py").read_text(encoding="utf-8")
 check("import pymatting" not in src_text and "import requests" not in src_text
       and "import onnx" not in src_text.lower() and "import onnxruntime" not in src_text.lower(),

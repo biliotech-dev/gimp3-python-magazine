@@ -160,7 +160,7 @@ check(all(prefs.values()), "メタデータを 5 つとも「書き出す」に�
 print("失敗 1：外の描画ライブラリを使おうとした")
 queued = []
 C.naive_lib(queued)
-print(f"    使おうとした道具：{queued[0]}")
+print(f"    使おうとしたツール：{queued[0]}")
 check(queued == ["matplotlib"], "失敗の見本では matplotlib を足した（実際には使っていない）")
 
 print("失敗 2：外の描画ライブラリを使おうとして断った")

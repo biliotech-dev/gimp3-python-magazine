@@ -15,7 +15,7 @@ MAX_PIXELS = 1_000_000
 MAX_LAYERS = 6
 MIN_OVERLAP = 4
 MAX_DIFF = 20
-NOTE = ("結果は目安です。この道具はつなぎ合わせのモデルを動かしていません。"
+NOTE = ("結果は目安です。このツールはつなぎ合わせのモデルを動かしていません。"
         "幅が同じ絵の、上下の重なりを行の差で探してつないだだけです。"
         "左右のずれは扱いません。最後は、自分の目で確かめてください")
 
@@ -40,7 +40,7 @@ def refuse_real_model(path: Optional[str] = None) -> None:
 
 
 def refuse_lib() -> None:
-    raise VJoinError("この道具は、OpenCV の Stitcher などのつなぎ合わせの道具を使いません。上下の重なりを手元で探します")
+    raise VJoinError("このツールは、OpenCV の Stitcher などのつなぎ合わせのツールを使いません。上下の重なりを手元で探します")
 
 
 def naive_stack(layers: Sequence[Layer]) -> Tuple[bytes, int, int]:

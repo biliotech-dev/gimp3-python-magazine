@@ -124,7 +124,7 @@ def work(in_dir, step, skip_bright, dry_run):
     lines.append("明るさ（0〜100）：" + "・".join(f"{s.name} {s.bright:.1f}" for s in info))
     if dry_run:
         all_px = lighten.human_bytes(lighten.layers_bytes(len(use), *first))
-        lines.append(f"全部をレイヤーとして開くと、画素だけで約 {all_px}。この道具は 1 枚ずつ重ねます")
+        lines.append(f"全部をレイヤーとして開くと、画素だけで約 {all_px}。このツールは 1 枚ずつ重ねます")
         lines.append("試し運転なので、合成していません")
         return None, lines, len(use), [s.name for s in outs], skipped
     res = stack(use)

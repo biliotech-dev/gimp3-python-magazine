@@ -141,7 +141,7 @@ def parse(data: bytes) -> Cube:
                 if not MIN_SIZE <= size <= MAX_SIZE:
                     raise CubeError(f"LUT_3D_SIZE は {MIN_SIZE}〜{MAX_SIZE} にしてください（いま {size}）")
             elif key == "LUT_1D_SIZE":
-                raise CubeError("1D の LUT（LUT_1D_SIZE）は、この道具では使いません。3D の LUT を選んでください")
+                raise CubeError("1D の LUT（LUT_1D_SIZE）は、このツールでは使いません。3D の LUT を選んでください")
             elif key == "DOMAIN_MIN":
                 dmin = _floats(words[1:], 3, no)
             elif key == "DOMAIN_MAX":

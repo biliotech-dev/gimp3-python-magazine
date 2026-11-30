@@ -12,7 +12,7 @@ from . import selectai as S
 
 MAX_PIXELS = 1_000_000
 MAX_TOL = 20
-NOTE = ("結果は目安です。この道具はプラグインの中から別の GIMP バッチテストを起動しません。"
+NOTE = ("結果は目安です。このツールはプラグインの中から別の GIMP バッチテストを起動しません。"
         "2 枚の画像の画素差と、端末で流す確認メモを作っただけです。"
         "テストの合否は端末で実際のテストコマンドを実行して確かめてください")
 
@@ -22,7 +22,7 @@ class DiffSpecError(ValueError):
 
 
 def refuse_real_model(path: Optional[str] = None) -> None:
-    """AI モデルや外部起動はこの道具では動かさない。"""
+    """AI モデルや外部起動はこのツールでは動かさない。"""
     S.refuse_real_model(path)
 
 

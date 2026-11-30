@@ -46,7 +46,7 @@ TARGETS: Dict[str, Dict[str, str]] = {
         "perm": "配布物には署名・公証を確認し、実行は利用者が確認",
     },
 }
-NOTE = ("結果は目安です。この道具は OS の設定フォルダや GIMP のプラグインフォルダを直接書き換えません。"
+NOTE = ("結果は目安です。このツールは OS の設定フォルダや GIMP のプラグインフォルダを直接書き換えません。"
         "配置計画と SHA256 の控えを出しただけです。"
         "Windows・macOS・Flatpak/Snap の実際の配置パスは要実機確認です")
 
@@ -56,7 +56,7 @@ class PkgPlaceError(ValueError):
 
 
 def refuse_real_model(path: Optional[str] = None) -> None:
-    """AI モデルや外部インストーラーはこの道具では動かさない。"""
+    """AI モデルや外部インストーラーはこのツールでは動かさない。"""
     S.refuse_real_model(path)
 
 

@@ -15,7 +15,7 @@ from . import safety, text
 from . import selectai as S
 
 MAX_JSON_BYTES = 16_000
-NOTE = ("結果は目安です。この道具は課金処理・オンライン認証サーバーへの通信・秘密鍵の埋め込みを行いません。"
+NOTE = ("結果は目安です。このツールは課金処理・オンライン認証サーバーへの通信・秘密鍵の埋め込みを行いません。"
         "本番の配布物では秘密鍵をプログラムに入れず、オフライン署名（公開鍵だけで検証）を使ってください")
 
 
@@ -24,7 +24,7 @@ class OffSignError(ValueError):
 
 
 def refuse_real_model(path: Optional[str] = None) -> None:
-    """AI モデルや外部認証サーバーはこの道具では動かさない。"""
+    """AI モデルや外部認証サーバーはこのツールでは動かさない。"""
     S.refuse_real_model(path)
 
 

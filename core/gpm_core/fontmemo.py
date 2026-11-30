@@ -135,7 +135,7 @@ def read_previous_text(text: str) -> Dict[str, List[str]]:
     except csv.Error:
         raise MemoError("前のメモを CSV として読めませんでした") from None
     if not rows or tuple(rows[0]) != HEADER:
-        raise MemoError("前のメモの見出しが、この道具のメモと違います")
+        raise MemoError("前のメモの見出しが、このツールのメモと違います")
     out: Dict[str, List[str]] = {}
     for row in rows[1:]:
         if len(row) != len(HEADER):

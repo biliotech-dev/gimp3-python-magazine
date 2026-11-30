@@ -10,7 +10,7 @@ from typing import Dict, List, Optional
 from . import batch, safety, text
 from . import selectai as S
 
-NOTE = ("結果は目安です。この道具はプラグインの中から別の GIMP やシェルを実行しません。"
+NOTE = ("結果は目安です。このツールはプラグインの中から別の GIMP やシェルを実行しません。"
         "手順 JSON を検証して、shell=False 向けの安全な引数リストを作っただけです。"
         "実行する前に引数の内容を自分の目で確かめてください")
 
@@ -20,7 +20,7 @@ class CliRunnerError(ValueError):
 
 
 def refuse_real_model(path: Optional[str] = None) -> None:
-    """AI モデルや外部コマンド実行はこの道具では動かさない。"""
+    """AI モデルや外部コマンド実行はこのツールでは動かさない。"""
     S.refuse_real_model(path)
 
 

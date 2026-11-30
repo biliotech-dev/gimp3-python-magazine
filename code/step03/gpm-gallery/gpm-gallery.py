@@ -68,7 +68,7 @@ def pref_line():
     p = gimp_io.export_prefs()
     on = [gimp_io.PREF_NAMES[k] for k, v in p.items() if v]
     head = f"環境設定で書き出す設定のもの：{'・'.join(on)}" if on else "環境設定で書き出す設定のもの：なし"
-    return head + "（この道具は、5 つとも入れずに書き出しました）"
+    return head + "（このツールは、5 つとも入れずに書き出しました）"
 
 
 def make(src_dir, dst_dir, title, long_side, thumb_side, kind, quality, mode):

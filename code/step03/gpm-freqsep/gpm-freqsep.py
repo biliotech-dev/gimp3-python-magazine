@@ -185,7 +185,7 @@ class FreqSep(Gimp.PlugIn):
         procedure.set_image_types("RGB*")
         procedure.set_sensitivity_mask(Gimp.ProcedureSensitivityMask.DRAWABLE | Gimp.ProcedureSensitivityMask.NO_DRAWABLES)
         procedure.set_menu_label("周波数分離...")
-        procedure.add_menu_path("<Image>/Layer/GPM")              # 新しいレイヤーを足す道具は「レイヤー」
+        procedure.add_menu_path("<Image>/Layer/GPM")              # 新しいレイヤーを足すツールは「レイヤー」
         procedure.set_documentation("選んだレイヤーを、色とむら（低い周波数）と、きめ（高い周波数）の 2 つのレイヤーに分けます",
                                     "既定は見るだけ。オフにするとグループを足します。元のレイヤーは変えません。", None)
         procedure.set_attribution("GPM", "GPM", "2026")

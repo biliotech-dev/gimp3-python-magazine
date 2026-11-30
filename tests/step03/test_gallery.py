@@ -111,7 +111,7 @@ st, name, lines = run(mode="write")
 for l in lines[:1] + lines[-3:]:
     print("   ", l)
 check(any(l.startswith("環境設定で書き出す設定のもの：Exif・XMP・IPTC・サムネイル・コメント") for l in lines),
-      "道具も、環境設定が 5 つとも「書き出す」なのを読んだ")
+      "ツールも、環境設定が 5 つとも「書き出す」なのを読んだ")
 g = dst / name
 doc = (g / "index.html").read_text(encoding="utf-8")
 photos = sorted(p.name for p in (g / "photos").iterdir())

@@ -19,7 +19,7 @@ MAX_BYTES = 1_000_000
 # ワイド画面 13.333... × 7.5 インチ（EMU。1 インチ = 914400）
 SLIDE_CX = 12192000
 SLIDE_CY = 6858000
-NOTE = ("結果は目安です。この道具は PowerPoint の完成資料ではありません。"
+NOTE = ("結果は目安です。このツールは PowerPoint の完成資料ではありません。"
         "画像を 1 枚ずつスライドの入れ物に入れただけです。"
         "見出しの段組も、動きも、テーマも付けません。最後は、自分の目で確かめてください")
 
@@ -42,7 +42,7 @@ def refuse_lib() -> None:
 
 
 def refuse_deck() -> None:
-    raise SlideSetError("この道具は、PowerPoint の完成資料にはなりません。画像を 1 枚ずつスライドの入れ物に入れるだけです")
+    raise SlideSetError("このツールは、PowerPoint の完成資料にはなりません。画像を 1 枚ずつスライドの入れ物に入れるだけです")
 
 
 def naive_zip(pngs: Sequence[bytes]) -> bytes:

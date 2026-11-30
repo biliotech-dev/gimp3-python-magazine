@@ -15,7 +15,7 @@ MAX_PIXELS = 1_000_000
 MAX_FRAMES = 6
 MIN_FRAMES = 2
 MAX_BLOB = 8
-NOTE = ("結果は目安です。この道具はセンサーのゴミ取りではありません。"
+NOTE = ("結果は目安です。このツールはセンサーのゴミ取りではありません。"
         "同じ位置の暗い点に印を付けただけです。同じ構図の写真だけだと、"
         "景色の暗い点も印になることがあります。最後は、自分の目で確かめてください")
 
@@ -38,7 +38,7 @@ def refuse_real_model(path: Optional[str] = None) -> None:
 
 
 def refuse_clean() -> None:
-    raise DustMarkError("この道具は、センサーのゴミ取りにはなりません。同じ位置の暗い点に印を付けるだけです")
+    raise DustMarkError("このツールは、センサーのゴミ取りにはなりません。同じ位置の暗い点に印を付けるだけです")
 
 
 def naive_one(data: bytes, w: int, h: int, thresh: int = 80) -> bytes:

@@ -16,7 +16,7 @@ MAX_YAML_BYTES = 64_000
 SHA_PIN_RE = re.compile(r"uses:\s*([A-Za-z0-9_.\-/]+)@([^\s#]+)")
 HEX40_RE = re.compile(r"^[0-9a-f]{40}$")
 REQUIRED_OS = ("ubuntu-latest", "windows-latest", "macos-latest")
-NOTE = ("結果は目安です。この道具は git push や GitHub Actions の起動を行いません。"
+NOTE = ("結果は目安です。このツールは git push や GitHub Actions の起動を行いません。"
         "設定ファイルの SHA 固定と権限を点検し、見本メモを出しただけです")
 
 
@@ -25,7 +25,7 @@ class CiPlanError(ValueError):
 
 
 def refuse_real_model(path: Optional[str] = None) -> None:
-    """AI モデルや外部通信はこの道具では動かさない。"""
+    """AI モデルや外部通信はこのツールでは動かさない。"""
     S.refuse_real_model(path)
 
 

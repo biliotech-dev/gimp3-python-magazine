@@ -132,7 +132,7 @@ class Balloon(Gimp.PlugIn):
                                        Gimp.ProcedureSensitivityMask.NO_DRAWABLES)
         procedure.set_image_types("*")
         procedure.set_menu_label("フキダシと縦書きのセリフを足す...")
-        procedure.add_menu_path("<Image>/Layer/GPM")        # 新しいレイヤーを足す道具は「レイヤー」（DESIGN のメニューの決まり）
+        procedure.add_menu_path("<Image>/Layer/GPM")        # 新しいレイヤーを足すツールは「レイヤー」（DESIGN のメニューの決まり）
         procedure.set_documentation("縦書きのセリフと、それが入る大きさのフキダシを、グループにして足します",
                                     "今あるレイヤーは変えません。ファイルは書きません。", None)
         procedure.set_attribution("GPM", "GPM", "2026")

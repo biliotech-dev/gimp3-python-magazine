@@ -108,7 +108,7 @@ except TypeError as e:
     naive_msg = f"TypeError（{e}）"
 print("    色をのせるフィルターの設定を json.dumps すると：", naive_msg)
 check(naive_msg.startswith("TypeError"), "GEGL の色は、そのままでは JSON に書けない")
-print("    この道具が書いた値：", json.dumps(data["steps"][2]["values"], ensure_ascii=False))
+print("    このツールが書いた値：", json.dumps(data["steps"][2]["values"], ensure_ascii=False))
 check(action.color_hex(cfg.get_property("value").get_rgba()) == "#336699FF", "色は sRGB の #RRGGBBAA に直して書いた")
 
 print("4回目（失敗2）：get_filters() の順のまま記録する")
@@ -120,7 +120,7 @@ st, (lines, out_img), err = run(PLAY, img2, layer2, action_file=write("naive-ord
 print("    その順で再生した見た目：", px(out_img.get_layers()[0]))
 check(px(out_img.get_layers()[0]) != look_before, "上から順に再生すると、元の見た目にならない")
 out_img.delete()
-check(order == ["隠した反転", "色をのせる", "モザイク", "ぼかし"], "get_filters() は、あとからかけたものから返す。この道具は逆にして記録した")
+check(order == ["隠した反転", "色をのせる", "モザイク", "ぼかし"], "get_filters() は、あとからかけたものから返す。このツールは逆にして記録した")
 
 print("5回目（失敗3）：1 つずつかけながら確かめる")
 broken = dict(data, steps=[data["steps"][0], dict(data["steps"][1], op="gegl:pixelise")])
@@ -141,7 +141,7 @@ check(half.startswith("TypeError") and len(lay.get_filters()) == 1, "1 番目だ
 dup.delete()
 n_images = len(Gimp.get_images())
 st, r, err = run(PLAY, img2, layer2, action_file=bpath)
-check(st == ERR and len(Gimp.get_images()) == n_images, f"この道具は、先に全部を確かめて、何もかけずに止めた（{err}）")
+check(st == ERR and len(Gimp.get_images()) == n_images, f"このツールは、先に全部を確かめて、何もかけずに止めた（{err}）")
 
 print("6回目：信用できないアクションのファイル")
 def bad_file(name, mutate):

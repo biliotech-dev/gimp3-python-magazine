@@ -143,13 +143,13 @@ prefs = gimp_io.export_prefs()
 print("    " + "・".join(f"{gimp_io.PREF_NAMES[k]} {'はい' if v else 'いいえ'}" for k, v in prefs.items()))
 check(all(prefs.values()), "メタデータを 5 つとも「書き出す」に決めた")
 
-print("失敗 1：新しいブラシ型の道具を足そうとした")
+print("失敗 1：新しいブラシ型のツールを足そうとした")
 src_text = Path(os.environ["GPM_REPO"], "code/step04/gpm-spotfill/gpm-spotfill.py").read_text(encoding="utf-8")
-print("    この道具は、いまの選択範囲に対するコマンドである。新しいブラシは足さない")
+print("    このツールは、いまの選択範囲に対するコマンドである。新しいブラシは足さない")
 check("ブラシ" in src_text and "Gimp.Paint" not in src_text and "brush" not in src_text.lower(),
       "プラグインは新しいブラシを足していない")
 
-print("失敗 2：大きな範囲を、スポットの道具で塗ろうとした")
+print("失敗 2：大きな範囲を、スポットのツールで塗ろうとした")
 big = (0, 0, 80, 55)
 # check_spot で断る
 try:

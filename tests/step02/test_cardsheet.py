@@ -139,7 +139,7 @@ check(mm != (210.0, 297.0), "解像度を決めないと、紙が A4 になら�
 st, prev, lines, pdf = run(yoko, dry_run=False, output_folder=PDF, dpi="350")
 prev.delete()
 mm = imposition.pdf_page_mm(media_box(PDF / pdf))
-print(f"    この道具（350dpi）：{pdf} → {mm[0]}×{mm[1]}mm")
+print(f"    このツール（350dpi）：{pdf} → {mm[0]}×{mm[1]}mm")
 check(st == OK and pdf == "cards.pdf" and mm == (210.0, 297.0), "解像度を 350dpi に決めてから書き出すと、A4（210×297mm）")
 st, prev, lines, pdf2 = run(yoko, dry_run=False, output_folder=PDF)
 prev.delete()

@@ -121,7 +121,7 @@ print("    作り物のフォント：", face.names["full_name"])
 print("    fsType：", fontinfo.fs_type_text(face.fs_type))
 print("    ライセンスの欄：", face.names["license"])
 print("    fsType で決めると：", fontmemo.judge_naive(face))
-print("    この道具の手がかり：", fontinfo.license_hint(face))
+print("    このツールの手がかり：", fontinfo.license_hint(face))
 check(fontmemo.judge_naive(face) == "使える" and "Commercial" not in fontinfo.license_hint(face),
       "fsType が 0 でも、ライセンスの欄には「販売する印刷物には別のライセンスが要る」とある")
 

@@ -111,7 +111,7 @@ class WarpText(Gimp.PlugIn):
         procedure.set_sensitivity_mask(Gimp.ProcedureSensitivityMask.DRAWABLE)
         procedure.set_image_types("*")
         procedure.set_menu_label("ワープテキスト...")
-        procedure.add_menu_path("<Image>/Layer/GPM")       # 新しいレイヤーを足す道具は「レイヤー」（DESIGN のメニューの決まり）
+        procedure.add_menu_path("<Image>/Layer/GPM")       # 新しいレイヤーを足すツールは「レイヤー」（DESIGN のメニューの決まり）
         procedure.set_documentation("文字レイヤーを、アーチ・円弧・旗・ふくらみの形に曲げて、上に新しいレイヤーを足します",
                                     "元の文字レイヤーは残します。", None)
         procedure.set_attribution("GPM", "GPM", "2026")

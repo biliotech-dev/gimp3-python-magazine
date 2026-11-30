@@ -96,7 +96,7 @@ class Shapes(Gimp.PlugIn):
         procedure.set_sensitivity_mask(Gimp.ProcedureSensitivityMask.DRAWABLE | Gimp.ProcedureSensitivityMask.NO_DRAWABLES)
         procedure.set_image_types("*")
         procedure.set_menu_label("シェイプ...")
-        procedure.add_menu_path("<Image>/Layer/GPM")       # 新しいレイヤーを足す道具は「レイヤー」（DESIGN のメニューの決まり）
+        procedure.add_menu_path("<Image>/Layer/GPM")       # 新しいレイヤーを足すツールは「レイヤー」（DESIGN のメニューの決まり）
         procedure.set_documentation("角丸長方形・星・多角形・矢印を、ベクターレイヤーとして足します",
                                     "選択範囲の外側の四角に入れます。元のレイヤーと選択範囲は変えません。", None)
         procedure.set_attribution("GPM", "GPM", "2026")

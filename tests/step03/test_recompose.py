@@ -77,7 +77,7 @@ for t in lines:
 check(st == OK and "まだ作っていません" in lines[0] and not made, "見るだけのときは、新しい画像を開いていない")
 menu = list(Gimp.get_pdb().lookup_procedure(PROC).get_menu_paths())
 print(f"    メニューの場所：{menu}")
-check(menu == ["<Image>/File/GPM"], "新しい画像を開く道具なので、メニューは「ファイル」")
+check(menu == ["<Image>/File/GPM"], "新しい画像を開くツールなので、メニューは「ファイル」")
 
 print("2回目：切りぬいた画像を作る")
 st, lines, made = run(img, preview=False)

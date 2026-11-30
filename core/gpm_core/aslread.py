@@ -71,7 +71,7 @@ def check_local_file(path) -> Path:
         raise AslError("スタイルのファイル（.asl）を選んでください")
     text = str(path)
     if text.lower().startswith(("http://", "https://", "ftp://")):
-        raise AslError("この道具は、ネットの場所からはファイルを取りません。手元のファイルを選んでください")
+        raise AslError("このツールは、ネットの場所からはファイルを取りません。手元のファイルを選んでください")
     p = Path(path)
     if p.is_symlink() or not p.is_file():
         raise AslError("スタイルのファイルは、リンクではない、ふつうのファイルを選んでください")

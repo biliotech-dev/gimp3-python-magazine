@@ -22,7 +22,7 @@ ANCHORS = {
     "right": "右",
 }
 
-NOTE = ("結果は目安です。この道具は自動の切り抜きモデルを動かしていません。"
+NOTE = ("結果は目安です。このツールは自動の切り抜きモデルを動かしていません。"
         "決めた大きさの枠に、縦横比を保って置き、足りないところは余白にしただけです。"
         "最後は、自分の目で確かめてください")
 
@@ -46,7 +46,7 @@ def refuse_real_model(path: Optional[str] = None) -> None:
 
 
 def refuse_generate() -> None:
-    raise SizeRuleError("この道具は、足りない部分を描き足したり、自動で切り抜いたりしません。枠に収めて、余白を残します")
+    raise SizeRuleError("このツールは、足りない部分を描き足したり、自動で切り抜いたりしません。枠に収めて、余白を残します")
 
 
 def parse_anchor(name: str) -> str:

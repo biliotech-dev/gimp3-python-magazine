@@ -14,13 +14,13 @@ from . import selectai as S
 
 MAX_BYTES = 65_536
 MAX_ROWS = 20
-NOTE = ("結果は目安です。この道具は Google スプレッドシートの API や OAuth を使いません。"
+NOTE = ("結果は目安です。このツールは Google スプレッドシートの API や OAuth を使いません。"
         "手元へ書き出した CSV を読み、新しい見本画像と別の結果 CSV を出しただけです。"
         "元の CSV は書き換えていません。最後は、自分の目で確かめてください")
 
 
 def refuse_real_model(path: Optional[str] = None) -> None:
-    """AI モデルや有料 API、外部呼び出しはこの道具では動かさない。"""
+    """AI モデルや有料 API、外部呼び出しはこのツールでは動かさない。"""
     S.refuse_real_model(path)
 
 

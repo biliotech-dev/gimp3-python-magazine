@@ -132,7 +132,7 @@ class Slice(Gimp.PlugIn):
                                        Gimp.ProcedureSensitivityMask.NO_DRAWABLES)
         procedure.set_image_types("*")
         procedure.set_menu_label("ガイドで切って HTML に書き出す...")
-        procedure.add_menu_path("<Image>/File/GPM")        # ファイルを書く道具は「ファイル」（DESIGN のメニューの決まり）
+        procedure.add_menu_path("<Image>/File/GPM")        # ファイルを書くツールは「ファイル」（DESIGN のメニューの決まり）
         procedure.set_documentation("ガイドの位置で画像を切り、切った画像と、それを並べる HTML を書き出します",
                                     "選んだフォルダの中に新しいフォルダを作って書きます。開いている画像は変えません。", None)
         procedure.set_attribution("GPM", "GPM", "2026")

@@ -131,7 +131,7 @@ dup_rules.write_text(BUNDLED.read_text(encoding="utf-8").replace('"text_max_pct"
 print(f"    Python の json のまま読むと：text_max_pct = {R.naive_load(dup_rules.read_text(encoding='utf-8'))['malls']['rakuten']['text_max_pct']}")
 img = make()
 st, lines = run(img, rules_file=dup_rules)
-print("    この道具： " + lines[0])
+print("    このツール： " + lines[0])
 check(st != OK and "2回書かれています" in lines[0], "黙って 50% にせず、2 回書きを断った")
 img.delete()
 

@@ -94,7 +94,7 @@ prev.delete()
 
 print("2回目（失敗1）：4.478:1 を小数第 1 位に丸めると 4.5 に見える")
 r = contrast.ratio((0x77, 0x77, 0x77), (255, 255, 255))
-print(f"    #777777 と白：そのまま {r}／round(r, 1) は {round(r, 1)}／この道具の表示は {contrast.shown(r)}")
+print(f"    #777777 と白：そのまま {r}／round(r, 1) は {round(r, 1)}／このツールの表示は {contrast.shown(r)}")
 check(round(r, 1) == 4.5 and contrast.shown(r) == "4.47" and r < 4.5, "丸めると 4.5、切り捨てなら 4.47（不足）")
 
 print("3回目（失敗2）：グラデーションの上の白い文字")

@@ -51,7 +51,7 @@ def _num(where: str, v, rng) -> float:
     return v
 
 
-# ---- 形（1 行ずつの整数）の道具 ----
+# ---- 形（1 行ずつの整数）のツール ----
 
 def mask(px: bytes, w: int, h: int, alpha_min: int = ALPHA_MIN) -> List[int]:
     """RGBA の画素から、アルファが alpha_min 以上の所を 1 にした形。"""

@@ -153,7 +153,7 @@ check("example.com" in sent[0], "失敗の見本では、送り先の URL が残
 print("失敗 2：API キーを、プラグインに書こうとした")
 src_text = Path(os.environ["GPM_REPO"], "code/step04/gpm-genedit/gpm-genedit.py").read_text(encoding="utf-8")
 core_text = Path(os.environ["GPM_REPO"], "core/gpm_core/genedit.py").read_text(encoding="utf-8")
-print("    この道具は、キーを読まない。置く場所もない")
+print("    このツールは、キーを読まない。置く場所もない")
 check("sk-" not in src_text and "api_key" not in src_text.lower() and "API_KEY" not in src_text + core_text
       and "get_secret" not in src_text and "get_secret" not in core_text,
       "プラグインと部品に、キーを読む処理も、キーそのものもない")
@@ -229,6 +229,6 @@ if os.environ.get("GPM_SAVE_IMAGES"):
     img.select_rectangle(Gimp.ChannelOps.REPLACE, *box)
     save_pair(img, layer, Path(os.environ["GPM_SAVE_IMAGES"]) / "step04-genedit.png",
               "文章では塗らない（モデルも API も使わない）",
-              "この道具は画像を作らない（元の絵のまま）")
+              "このツールは画像を作らない（元の絵のまま）")
 img.delete()
 print("GPM-TEST-OK")

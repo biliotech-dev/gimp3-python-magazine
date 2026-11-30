@@ -16,7 +16,7 @@ from . import selectai as S
 MAX_JSON_BYTES = 64_000
 ALLOWED_HOSTS = frozenset({"127.0.0.1"})
 ALLOWED_ACTIONS = frozenset({"resize_preview", "export_png_strip"})
-NOTE = ("結果は目安です。この道具は常駐サーバーや待ち受けポートを開きません。"
+NOTE = ("結果は目安です。このツールは常駐サーバーや待ち受けポートを開きません。"
         "設定仕様と安全検査の結果を手元に出しただけです。"
         "実際に外部から呼び出す窓口を立てるときは 127.0.0.1 限定・停止手順の確認が必要です")
 
@@ -26,7 +26,7 @@ class LocalApiError(ValueError):
 
 
 def refuse_real_model(path: Optional[str] = None) -> None:
-    """AI モデルや外部通信はこの道具では動かさない。"""
+    """AI モデルや外部通信はこのツールでは動かさない。"""
     S.refuse_real_model(path)
 
 

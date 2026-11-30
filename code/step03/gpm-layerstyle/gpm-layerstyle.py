@@ -44,7 +44,7 @@ def one_layer(drawables):
 
 
 def remove_ours(layer):
-    """前にかけた、この道具のスタイルだけを外す。ほかのフィルターは残す。"""
+    """前にかけた、このツールのスタイルだけを外す。ほかのフィルターは残す。"""
     n = 0
     for f in list(layer.get_filters()):
         if layerstyle.is_ours(f.get_name()):

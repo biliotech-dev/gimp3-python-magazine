@@ -355,7 +355,7 @@ def describe(found: Set[str]) -> str:
 def strip_location(data: bytes) -> bytes:
     """JPEG の位置情報（Exif の GPS・サムネイル・XMP の GPS と地名・IPTC）を消したバイト列を返す。撮影日時は残す。"""
     if data[:2] != b"\xff\xd8":
-        raise LocationError("位置情報を消せるのは JPEG だけです（ほかの形式は 1-1 の道具で書き出してください）")
+        raise LocationError("位置情報を消せるのは JPEG だけです（ほかの形式は 1-1 のツールで書き出してください）")
     out = bytearray(data)
     cut = []                                   # 外す APP13 の (始まり, 終わり)。印と長さの 4 バイトも入れる
     for m, s, n in _jpeg_segments(data):
@@ -371,7 +371,7 @@ def strip_location(data: bytes) -> bytes:
             if a or b:
                 out[s + 6:s + n] = t
         elif body.startswith(XMP_EXT):
-            raise LocationError("拡張 XMP があるので、位置情報を安全に消せません（1-1 の道具で書き出してください）")
+            raise LocationError("拡張 XMP があるので、位置情報を安全に消せません（1-1 のツールで書き出してください）")
         elif body.startswith(XMP_STD):
             x = bytearray(body)
             if blank_xmp(x):
@@ -382,5 +382,5 @@ def strip_location(data: bytes) -> bytes:
     segs, end = _jpeg_scan(result)
     if (len(result) != len(data) - sum(b - a for a, b in cut) or result[end:end + 2] != b"\xff\xda"
             or any(m == 0xED for m, _, _ in segs) or find_in_bytes(result)):
-        raise LocationError("位置情報を消しきれませんでした（1-1 の道具で書き出してください）")
+        raise LocationError("位置情報を消しきれませんでした（1-1 のツールで書き出してください）")
     return result

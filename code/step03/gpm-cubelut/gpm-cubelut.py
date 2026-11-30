@@ -98,7 +98,7 @@ class CubeLut(Gimp.PlugIn):
         procedure.set_sensitivity_mask(Gimp.ProcedureSensitivityMask.DRAWABLE)
         procedure.set_image_types("RGB*")
         procedure.set_menu_label("カラールックアップ（.cube）...")
-        procedure.add_menu_path("<Image>/Layer/GPM")       # 新しいレイヤーを足す道具は「レイヤー」（DESIGN のメニューの決まり）
+        procedure.add_menu_path("<Image>/Layer/GPM")       # 新しいレイヤーを足すツールは「レイヤー」（DESIGN のメニューの決まり）
         procedure.set_documentation("3D LUT（.cube）をかけたレイヤーを、上に足します",
                                     "元のレイヤーは変えません。.cube は数として読むだけです。", None)
         procedure.set_attribution("GPM", "GPM", "2026")

@@ -48,7 +48,7 @@ class TestKoma(unittest.TestCase):
         self.assertIn("仕上がり 220×310mm・塗り足し 10mm", K.summary("toukou", p, 3))
         b4 = K.plan("b4", 600, "1")
         self.assertEqual((b4.width, b4.height), (6213, 8740))    # 仕上がり B4 の本
-        self.assertIn("この道具の目安", b4.notes[0])
+        self.assertIn("このツールの目安", b4.notes[0])
 
     def test_ring_inside(self):
         p = K.plan("b5", 300, "1")

@@ -42,7 +42,7 @@ FIELDS = ("kind", "version", "seq", "time", "image", "width", "height", "dpi", "
 RE_KEY = re.compile(r"[^\s=;]{1,%d}" % MAX_KEY)
 RE_TIME = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}")
 CSV_HEADER = ("番号", "いつ", "画像", "幅", "高さ", "解像度", "レイヤーの数", "メモ", "設定", "スナップショット")
-NOTE_SCOPE = ("この道具が記録するのは、記録したときの画像の状態と、書いたメモ・設定だけです。"
+NOTE_SCOPE = ("このツールが記録するのは、記録したときの画像の状態と、書いたメモ・設定だけです。"
               "GIMP の取り消しの履歴は読みません")
 
 
@@ -125,7 +125,7 @@ def validate_record(d: Any) -> Dict[str, Any]:
     except RecipeError as e:
         raise HistoryError(str(e)) from None
     if d["kind"] != KIND or d["version"] != VERSION:
-        raise HistoryError("この道具の履歴の記録ではありません（kind・version が違います）")
+        raise HistoryError("このツールの履歴の記録ではありません（kind・version が違います）")
     _int("番号", d["seq"], 1, 9999)
     if not isinstance(d["time"], str) or not RE_TIME.fullmatch(d["time"]):
         raise HistoryError("いつ（time）は、時差つきの 2026-11-17T15:30:00+09:00 の形です")

@@ -166,7 +166,7 @@ class Timelapse(Gimp.PlugIn):
         procedure.set_sensitivity_mask(Gimp.ProcedureSensitivityMask.DRAWABLE | Gimp.ProcedureSensitivityMask.DRAWABLES |
                                        Gimp.ProcedureSensitivityMask.NO_DRAWABLES)
         procedure.set_image_types("*")
-        procedure.add_menu_path("<Image>/File/GPM")             # ファイルを書く道具は「ファイル」
+        procedure.add_menu_path("<Image>/File/GPM")             # ファイルを書くツールは「ファイル」
         procedure.add_string_array_return_value("lines", "結果の文", None, GObject.ParamFlags.READWRITE)
         procedure.set_attribution("GPM", "GPM", "2026")
         return procedure

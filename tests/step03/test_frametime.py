@@ -84,7 +84,7 @@ check(lines[1].endswith("「コマ ［1］ (500ms)」") and lines[3].endswith("�
       "「(1)」は「［1］」に、前の 2 つの時間は消して 1 つに、（combine）は残す")
 menu = list(Gimp.get_pdb().lookup_procedure(PROC).get_menu_paths())
 print(f"    メニューの場所：{menu}")
-check(menu == ["<Image>/Image/GPM"], "レイヤーの名前（画像）を変える道具なので、メニューは「画像」")
+check(menu == ["<Image>/Image/GPM"], "レイヤーの名前（画像）を変えるツールなので、メニューは「画像」")
 choice = Gimp.param_spec_choice_get_choice(Gimp.get_pdb().lookup_procedure(PROC).create_config().find_property("disposal"))
 labels = [choice.get_label(n) for n in ("keep", "replace", "combine")]
 print(f"    ダイアログの重ね方の選択肢：{labels}")
@@ -112,7 +112,7 @@ for t in lines[:2]:
 got = export(IMG, "fast")
 print(f"    GIF：{ms(got['gif'])}　WebP：{ms(got['webp'])}")
 check(st == OK and "GIF では 20ms になります" in lines[1] and ms(got["gif"]) == [20] * 4 and ms(got["webp"]) == [15] * 4,
-      "15ms は、GIF では 20ms、WebP では 15ms。この道具は GIF で変わることを知らせた")
+      "15ms は、GIF では 20ms、WebP では 15ms。このツールは GIF で変わることを知らせた")
 before = names(IMG)
 bad = []
 for d in ("100,200", "5", "1.5", ""):
@@ -179,9 +179,9 @@ naive = export(img, "space_naive")
 print(f"    そのまま書き出す → GIF：{ms(naive['gif'])}　WebP：{ms(naive['webp'])}")
 run(img, delays="100", preview=False)
 mine = export(img, "space_mine")
-print(f"    この道具で書き直す → {names(img)} → GIF：{ms(mine['gif'])}")
+print(f"    このツールで書き直す → {names(img)} → GIF：{ms(mine['gif'])}")
 check(ms(naive["gif"]) == [500] * 3 and ms(naive["webp"]) == [500] * 3 and ms(mine["gif"]) == [100] * 3,
-      "空白入りは読まれず 500ms（指定しない場合の時間）になった。この道具は決まった形に書き直した")
+      "空白入りは読まれず 500ms（指定しない場合の時間）になった。このツールは決まった形に書き直した")
 img.delete()
 
 print("失敗 2：「コマ (2)」という名前のうしろに、時間を足した")
@@ -190,9 +190,9 @@ naive = export(img, "paren_naive")
 print(f"    そのまま書き出す → GIF：{ms(naive['gif'])}")
 run(img, delays="100", preview=False)
 mine = export(img, "paren_mine")
-print(f"    この道具で書き直す → {names(img)} → GIF：{ms(mine['gif'])}")
+print(f"    このツールで書き直す → {names(img)} → GIF：{ms(mine['gif'])}")
 check(ms(naive["gif"]) == [500] * 3 and ms(mine["gif"]) == [100] * 3,
-      "数字で始まる「(2)」が先に読まれて、時間は 500ms になった。この道具は「［2］」にした")
+      "数字で始まる「(2)」が先に読まれて、時間は 500ms になった。このツールは「［2］」にした")
 img.delete()
 
 print("失敗 3：レイヤーパネルの上から順に、時間を当てた（1 枚目を 1000ms にしたかった）")
@@ -203,9 +203,9 @@ naive = export(img, "order_naive")
 print(f"    上から当てる → GIF：{ms(naive['gif'])}")
 run(img, delays="1000,100,100,100", preview=False)
 mine = export(img, "order_mine")
-print(f"    この道具（下から当てる）→ GIF：{ms(mine['gif'])}")
+print(f"    このツール（下から当てる）→ GIF：{ms(mine['gif'])}")
 check(ms(naive["gif"]) == [100, 100, 100, 1000] and ms(mine["gif"])[0] == 1000,
-      "上から当てると、最後のフレームが 1000ms になった。この道具は 1 枚目から当てた")
+      "上から当てると、最後のフレームが 1000ms になった。このツールは 1 枚目から当てた")
 img.delete()
 
 print("記事の画像：2回目の 4 枚のフレームと、GIF から読み直した時間")

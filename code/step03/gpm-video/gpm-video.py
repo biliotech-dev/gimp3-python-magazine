@@ -6,7 +6,7 @@
 
 すること
 - 動画の一部（始めの位置・長さ・1 秒あたりのフレーム）を取り出し、1 フレーム 1 レイヤーの新しい画像にする
-  （いちばん下が 1 枚目。名前に「(100ms)」の形で時間を書くので、3-28 の道具や GIF の書き出しにそのまま使える）
+  （いちばん下が 1 枚目。名前に「(100ms)」の形で時間を書くので、3-28 のツールや GIF の書き出しにそのまま使える）
 - いちばん上の段のレイヤーを、名前の時間のとおりに MP4（H.264）か WebM（VP9）に書き出す
 - どちらも既定は「見るだけ」。動画のファイルも、書き出す前の画像も変えない
 
@@ -175,7 +175,7 @@ class Video(Gimp.PlugIn):
             procedure = Gimp.Procedure.new(self, name, Gimp.PDBProcType.PLUGIN, open_video, None)
             procedure.set_sensitivity_mask(Gimp.ProcedureSensitivityMask.ALWAYS)
             procedure.set_menu_label("動画をレイヤーで開く...")
-            procedure.add_menu_path("<Image>/File/GPM")         # 新しい画像を開く道具は「ファイル」
+            procedure.add_menu_path("<Image>/File/GPM")         # 新しい画像を開くツールは「ファイル」
             procedure.set_documentation("動画の一部を、1 フレーム 1 レイヤーの新しい画像として開きます",
                                         "ffmpeg を使います。既定は見るだけ。音は入りません。", None)
             procedure.add_enum_argument("run-mode", "実行モード", None, Gimp.RunMode,
@@ -196,7 +196,7 @@ class Video(Gimp.PlugIn):
                                            Gimp.ProcedureSensitivityMask.NO_DRAWABLES)
             procedure.set_image_types("*")
             procedure.set_menu_label("レイヤーを動画に書き出す...")
-            procedure.add_menu_path("<Image>/File/GPM")         # ファイルを書く道具は「ファイル」
+            procedure.add_menu_path("<Image>/File/GPM")         # ファイルを書くツールは「ファイル」
             procedure.set_documentation("いちばん上の段のレイヤーを、名前の時間のとおりに MP4 か WebM に書き出します",
                                         "ffmpeg を使います。既定は見るだけ。上書きしません。", None)
             fmt = Gimp.Choice.new()

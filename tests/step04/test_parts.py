@@ -167,10 +167,10 @@ check(np > nh + ns and ps["hair"][12 * W + 30] == 255 and ps["clothes"][12 * W +
       and ps["clothes"][50 * W + 30] == 255, "1 枚だと部位が分からず、色で分けると髪と服が別になる")
 
 print("失敗 2：写真を、ネットの人物のサービスへ送ろうとした")
-print("    この道具は、画像を外へ出さない。モデルも呼ばない")
+print("    このツールは、画像を外へ出さない。モデルも呼ばない")
 src_text = Path(os.environ["GPM_REPO"], "code/step04/gpm-parts/gpm-parts.py").read_text(encoding="utf-8")
 check("requests" not in src_text and "urllib" not in src_text and "socket" not in src_text,
-      "プラグインに、ネットへ出す道具の読み込みはない")
+      "プラグインに、ネットへ出すツールの読み込みはない")
 
 print("失敗 3：人物のモデルを、その場で取ろうとした")
 try:

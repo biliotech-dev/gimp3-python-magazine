@@ -87,7 +87,7 @@ print(f"    終わったあとの選択範囲：{x1},{y1}〜{x2},{y2}・チャ�
 check((x1, y1, x2, y2) == (10, 10, 60, 60) and not img.get_channels(), "作業中の選択範囲を元にもどし、作業用のチャンネルを残さなかった")
 menu = list(Gimp.get_pdb().lookup_procedure(PROC).get_menu_paths())
 print(f"    メニューの場所：{menu}")
-check(menu == ["<Image>/Layer/GPM"] and img.get_layers()[1].get_name() == "絵", "新しいレイヤーを足す道具なので、メニューは「レイヤー」。下の絵はそのまま")
+check(menu == ["<Image>/Layer/GPM"] and img.get_layers()[1].get_name() == "絵", "新しいレイヤーを足すツールなので、メニューは「レイヤー」。下の絵はそのまま")
 
 print("2回目：英数字のまじったセリフ「OK!?」、角の丸い四角・しっぽ 右下")
 heights = {}

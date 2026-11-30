@@ -88,7 +88,7 @@ check(st == OK and "まだ開いていません" in lines[0] and img is None, "�
 check("10 枚" in lines[2] and "1 枚 100ms" in lines[2], "0.5 秒から 1 秒を 1 秒に 10 枚で：10 枚、1 枚 100ms")
 menus = [list(Gimp.get_pdb().lookup_procedure(p).get_menu_paths()) for p in (PROC_OPEN, PROC_EXPORT)]
 print(f"    メニューの場所：{menus}")
-check(menus == [["<Image>/File/GPM"], ["<Image>/File/GPM"]], "開く道具も書き出す道具も「ファイル」")
+check(menus == [["<Image>/File/GPM"], ["<Image>/File/GPM"]], "開くツールも書き出すツールも「ファイル」")
 
 print("2回目：開く")
 before = temp_dirs()
@@ -191,7 +191,7 @@ for p in (net, hls):                                   # 守りなしの呼び�
 stop.set()
 th.join()
 srv.close()
-print(f"    127.0.0.1 へのつなぎ（この道具と、守りなしの ffmpeg の両方で）：{len(hits)} 回")
+print(f"    127.0.0.1 へのつなぎ（このツールと、守りなしの ffmpeg の両方で）：{len(hits)} 回")
 check(all(bad) and temp_dirs() == before, "7 つとも、取り出す前に断った（一時フォルダも残っていない）")
 check(not hits, "ネットの場所を書いたファイルでも、ネットにはつながなかった")
 st, lines, img2 = run_open(BASE / "linkdir" / "clip.mp4")
@@ -200,7 +200,7 @@ print("    " + lines[-1].replace(str(BASE), "（テストのフォルダ）"))
 check(st == OK and "本当の場所" in lines[-1] and lines[-1].endswith("（上のフォルダのリンクを解きました）"),
       "選んだファイルより上のリンクは断らず、本当の場所に直して読む")
 r = subprocess.run(videoio.probe_args(FP, concat), capture_output=True, text=True)
-print(f"    この道具の ffprobe の引数で present.mp4 を調べる：終了コード {r.returncode}・"
+print(f"    このツールの ffprobe の引数で present.mp4 を調べる：終了コード {r.returncode}・"
       f"{'Format not on whitelist' if 'not on whitelist' in r.stderr else r.stderr[:60]}")
 check(r.returncode != 0 and "not on whitelist" in r.stderr, "形式を調べる段階で、concat の台本を開かなかった（clip.mp4 は 2回目で開けた）")
 
@@ -236,8 +236,8 @@ for name, color in (("sub/secret2.png", "#00ff00"), ("IMG_0001.png", "#0000ff"),
         f"断った（{'Unsafe file name' if 'Unsafe file name' in r2.stderr else r2.stderr.strip()[-40:]}）"
     print(f"    台本に「file {name}」（{color}）： {got}")
 st, lines, _ = run_open(concat, preview=False)
-print(f"    この道具： {lines[0]}")
-check(same and px == "ff00ff" and st != OK, "そのままだと同じフォルダの secret.png の絵が出た。この道具は形式を調べて断った")
+print(f"    このツール： {lines[0]}")
+check(same and px == "ff00ff" and st != OK, "そのままだと同じフォルダの secret.png の絵が出た。このツールは形式を調べて断った")
 
 print("失敗 2：奇数の大きさのまま、MP4（H.264）に書き出した")
 work = BASE / "odd_naive"
@@ -247,7 +247,7 @@ r = ff("-framerate", "10", "-i", "%06d.png", "-c:v", "libx264", "-pix_fmt", "yuv
 err = [l for l in r.stderr.splitlines() if "divisible" in l]
 print(f"    終了コード：{r.returncode}・{err[0].split('] ')[-1] if err else r.stderr[:80]}")
 print(f"    out.mp4 ができたか：{(work / 'out.mp4').exists() and (work / 'out.mp4').stat().st_size > 0}")
-check(r.returncode != 0 and err, "H.264（yuv420p）は幅と高さが偶数でないと書けない。この道具は 102×76 にそろえた（4回目）")
+check(r.returncode != 0 and err, "H.264（yuv420p）は幅と高さが偶数でないと書けない。このツールは 102×76 にそろえた（4回目）")
 
 print("失敗 3：取り出す枚数を決めずに、全部取り出した")
 work = BASE / "all_naive"
@@ -256,11 +256,11 @@ r = ff("-i", str(LONG), "%06d.png", cwd=work)
 n = len(list(work.glob("*.png")))
 print(f"    60 秒の動画から：{n} 枚の PNG（64×48 でこの数。1920×1080 なら 1 枚 約 8MB のレイヤーが {n} 枚）")
 st, lines, _ = run_open(LONG, length=0.0, fps=30.0, preview=False)
-print(f"    この道具： {lines[0]}")
-check(n == 1800 and st != OK and "1800 枚" in lines[0], "そのままだと 1800 枚。この道具は、取り出す前に数えて断った")
+print(f"    このツール： {lines[0]}")
+check(n == 1800 and st != OK and "1800 枚" in lines[0], "そのままだと 1800 枚。このツールは、取り出す前に数えて断った")
 shutil.rmtree(work)
 
-print("記事の画像：上は開いたレイヤーの 1・4・7・10 枚目、下は書き出した video.mp4 をこの道具で開き直した同じフレーム")
+print("記事の画像：上は開いたレイヤーの 1・4・7・10 枚目、下は書き出した video.mp4 をこのツールで開き直した同じフレーム")
 st, lines, back = run_open(BASE / "video.mp4", start=0.0, length=0.0, fps=10.0, preview=False)
 top = list(reversed(img.get_layers()))
 bottom = list(reversed(back.get_layers()))

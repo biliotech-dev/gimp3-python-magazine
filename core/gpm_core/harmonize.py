@@ -16,7 +16,7 @@ from . import selectai as S
 
 MAX_SIDE = S.MAX_SIDE
 MAX_PIXELS = min(S.MAX_PIXELS, C.MAX_PIXELS)
-NOTE = ("結果は目安です。この道具はなじませのモデルを動かしていません。"
+NOTE = ("結果は目安です。このツールはなじませのモデルを動かしていません。"
         "周りの色の平均とばらつきに合わせただけです。影は自動では作っていません。"
         "最後は、自分の目で確かめてください")
 

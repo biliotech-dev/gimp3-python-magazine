@@ -120,7 +120,7 @@ class Decal(Gimp.PlugIn):
         procedure.set_image_types("RGB*")
         procedure.set_sensitivity_mask(Gimp.ProcedureSensitivityMask.DRAWABLE | Gimp.ProcedureSensitivityMask.NO_DRAWABLES)
         procedure.set_menu_label("面に貼る...")
-        procedure.add_menu_path("<Image>/Layer/GPM")              # 新しいレイヤーを足す道具は「レイヤー」
+        procedure.add_menu_path("<Image>/Layer/GPM")              # 新しいレイヤーを足すツールは「レイヤー」
         procedure.set_documentation("上に置いた絵に、下の写真のしわの陰影とゆがみを乗せます",
                                     "既定は見るだけ。オフにすると新しいレイヤーを足し、元の絵は隠します。", None)
         procedure.set_attribution("GPM", "GPM", "2026")

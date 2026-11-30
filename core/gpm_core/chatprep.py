@@ -12,7 +12,7 @@ from . import selectai as S
 
 MAX_PIXELS = 1_000_000
 MAX_NOTE_LEN = 200
-NOTE = ("結果は目安です。この道具は Slack や Discord の Webhook へ送信しません。"
+NOTE = ("結果は目安です。このツールは Slack や Discord の Webhook へ送信しません。"
         "Webhook URL の保存や読み取りもしません。メタデータを外した PNG と添え文メモを出しただけです。"
         "貼り付ける前に、画像の中身と送信先チャンネルを自分の目で確かめてください")
 
@@ -22,7 +22,7 @@ class ChatPrepError(ValueError):
 
 
 def refuse_real_model(path: Optional[str] = None) -> None:
-    """AI モデルや外部送信はこの道具では動かさない。"""
+    """AI モデルや外部送信はこのツールでは動かさない。"""
     S.refuse_real_model(path)
 
 

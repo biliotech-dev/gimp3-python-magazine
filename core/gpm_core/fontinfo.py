@@ -152,7 +152,7 @@ def read_font_bytes(b: bytes) -> List[FontFace]:
         raise FontInfoError("小さすぎて、フォントではありません")
     sig = b[:4]
     if sig in (b"wOFF", b"wOF2"):
-        raise FontInfoError("WOFF・WOFF2（Web 用のフォント）は、この道具では読めません")
+        raise FontInfoError("WOFF・WOFF2（Web 用のフォント）は、このツールでは読めません")
     if sig == b"ttcf":
         n = _u32(b, 8)
         if n == 0 or n > MAX_FACES:

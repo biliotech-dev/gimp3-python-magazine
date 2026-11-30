@@ -79,7 +79,7 @@ check(st == OK and state(L["見出し"])[:5] == ("Sans-serif Bold", 48.0, "#2222
 check(all(state(L[k]) == v for k, v in others.items()), "選んでいない文字レイヤーは変えていない")
 paths = list(Gimp.get_pdb().lookup_procedure(PROC).get_menu_paths())
 print(f"    メニューの場所：{paths}")
-check(paths == ["<Image>/Image/GPM"], "開いている画像を変える道具なので、メニューは「画像」")
+check(paths == ["<Image>/Image/GPM"], "開いている画像を変えるツールなので、メニューは「画像」")
 
 print("2回目：ファイルのスタイル（色と行間だけ）を、画像の中の全部の文字レイヤーに")
 f = BASE / "accent.gpm-textstyle.json"

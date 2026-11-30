@@ -275,7 +275,7 @@ class Symbols(Gimp.PlugIn):
         procedure.set_image_types("*")
         procedure.set_sensitivity_mask(Gimp.ProcedureSensitivityMask.ALWAYS)
         procedure.set_menu_label("部品（リンクレイヤー）をまとめて差し替え...")
-        procedure.add_menu_path("<Image>/Image/GPM")              # ほかの画像も変える道具は「画像」
+        procedure.add_menu_path("<Image>/Image/GPM")              # ほかの画像も変えるツールは「画像」
         procedure.set_documentation("開いている画像のリンクレイヤーを部品ごとに一覧にし、選んだ部品を別の部品にまとめて差し替えます",
                                     "既定は見るだけです。部品のファイルは書きかえません。", None)
         procedure.set_attribution("GPM", "GPM", "2026")

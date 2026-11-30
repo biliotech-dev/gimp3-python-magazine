@@ -31,7 +31,7 @@ def is_plain(item):
 
 
 def remove_ours(layer):
-    """前に足した、この道具のフィルターだけを外す。ほかのフィルターは残す。"""
+    """前に足した、このツールのフィルターだけを外す。ほかのフィルターは残す。"""
     n = 0
     for f in list(layer.get_filters()):
         if camraw.is_ours(f.get_name()):

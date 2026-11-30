@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 biliotech
 # -*- coding: utf-8 -*-
-"""ステップ0の道具（verify_sha256.py・check_plugin.py）のテスト。"""
+"""ステップ0のツール（verify_sha256.py・check_plugin.py）のテスト。"""
 import hashlib
 import subprocess
 import sys

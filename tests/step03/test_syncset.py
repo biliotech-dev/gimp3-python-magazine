@@ -29,7 +29,7 @@ def run(image, layers, **props):
 
 
 def go(image, layers, **props):
-    """見るだけで一覧を確かめてから、同じ設定で写す（道具は、見るだけの一覧と同じときだけ写す）。"""
+    """見るだけで一覧を確かめてから、同じ設定で写す（ツールは、見るだけの一覧と同じときだけ写す）。"""
     run(image, layers, **props)
     return run(image, layers, preview=False, **props)
 
@@ -96,7 +96,7 @@ for t in lines:
 check(st == OK and "まだ写していません" in lines[0] and not names(al), "見るだけのときは、どの画像も変えていない")
 menu = list(Gimp.get_pdb().lookup_procedure(PROC).get_menu_paths())
 print(f"    メニューの場所：{menu}")
-check(menu == ["<Image>/Image/GPM"], "ほかの画像を変える道具なので、メニューは「画像」")
+check(menu == ["<Image>/Image/GPM"], "ほかの画像を変えるツールなので、メニューは「画像」")
 
 print("2回目：写す（既定の「前の同期を置きかえる」）")
 st, lines = run(src, [sl], preview=False)              # 1回目の見るだけと同じ一覧なので写す

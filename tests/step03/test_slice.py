@@ -101,7 +101,7 @@ check("grid-template-columns: 150px 100px 150px; grid-template-rows: 100px 200px
 check([l.get_name() for l in IMG.get_layers()] == ["絵"], "開いている画像は変えていない（レイヤーは「絵」1 枚のまま）")
 menu = list(Gimp.get_pdb().lookup_procedure(PROC).get_menu_paths())
 print(f"    メニューの場所：{menu}")
-check(menu == ["<Image>/File/GPM"], "ファイルを書く道具なので、メニューは「ファイル」")
+check(menu == ["<Image>/File/GPM"], "ファイルを書くツールなので、メニューは「ファイル」")
 gu = Gimp.get_pdb().lookup_procedure("plug-in-guillotine")
 print(f"    GIMP の「ガイドを使用して切り分け」（plug-in-guillotine）のメニュー：{list(gu.get_menu_paths()) if gu else 'なし'}")
 
@@ -196,11 +196,11 @@ naive = [0] + sorted(xs_all) + [400]
 print(f"    ガイドの位置：{sorted(xs_all)}")
 print(f"    そのままつないだ切る場所：{naive}・幅：{[naive[i + 1] - naive[i] for i in range(len(naive) - 1)]}")
 good = slicehtml.edges(xs_all, 400)
-print(f"    この道具：{good}・幅：{[good[i + 1] - good[i] for i in range(len(good) - 1)]}")
+print(f"    このツール：{good}・幅：{[good[i + 1] - good[i] for i in range(len(good) - 1)]}")
 st, lines = run(img, output_folder=BASE)
 print("   ", lines[-1])
 check(0 in [naive[i + 1] - naive[i] for i in range(len(naive) - 1)] and good == [0, 200, 400] and st == OK,
-      "そのままだと幅 0 の画像ができる。この道具は重なり・端のガイドを除いた")
+      "そのままだと幅 0 の画像ができる。このツールは重なり・端のガイドを除いた")
 img.delete()
 
 print("失敗 2：題名を、そのまま HTML に入れた")
@@ -210,16 +210,16 @@ np_ = Tags()
 np_.feed(naive)
 print(f"    そのまま：{naive}")
 print(f"    HTML として読んだタグ：{np_.tags}")
-print(f"    この道具：<title>{slicehtml.html.escape(title, quote=True)}</title>")
+print(f"    このツール：<title>{slicehtml.html.escape(title, quote=True)}</title>")
 gp = Tags()
 gp.feed(slicehtml.page(title, [0, 10], [0, 10], ["a.png"], slicehtml.pieces([0, 10], [0, 10])))
 check("script" in np_.tags and "script" not in gp.tags and gp.title == title,
-      "そのままだと「</title>」で題名が閉じて、script のタグができる。この道具はエスケープした")
+      "そのままだと「</title>」で題名が閉じて、script のタグができる。このツールはエスケープした")
 
 print("失敗 3：画像の名前を、そのまま src に入れた")
 naive_src = "images/sale#1 夏_r01_c01.png"
 print(f"    そのまま：src=\"{naive_src}\"・URL として読んだ場所：{urlsplit(naive_src).path}")
-print(f"    この道具：src=\"{slicehtml.src_of('sale#1 夏_r01_c01.png')}\"")
+print(f"    このツール：src=\"{slicehtml.src_of('sale#1 夏_r01_c01.png')}\"")
 check(urlsplit(naive_src).path == "images/sale", "そのままだと「#」から後ろが切れて、画像が見つからない")
 
 print("記事の画像：ガイドの位置と、切った 6 枚をすき間をあけて並べたもの")
@@ -247,7 +247,7 @@ shots.mkdir(exist_ok=True)
 d = sheet.duplicate()
 gimp_io.export_image(d, shots / "step03-slice.png", "png")
 d.delete()
-check((shots / "step03-slice.png").exists(), "元の画像（ガイドを青い線で）と、この道具が切った 6 枚を並べた画像を書き出した")
+check((shots / "step03-slice.png").exists(), "元の画像（ガイドを青い線で）と、このツールが切った 6 枚を並べた画像を書き出した")
 if os.environ.get("GPM_SAVE_IMAGES"):          # 記事の画像を作り直すときだけ
     shutil.copy2(shots / "step03-slice.png", Path(os.environ["GPM_SAVE_IMAGES"]) / "step03-slice.png")
 sheet.delete()

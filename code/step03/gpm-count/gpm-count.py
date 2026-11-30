@@ -151,7 +151,7 @@ class Count(Gimp.PlugIn):
         procedure.set_sensitivity_mask(Gimp.ProcedureSensitivityMask.DRAWABLE | Gimp.ProcedureSensitivityMask.DRAWABLES |
                                        Gimp.ProcedureSensitivityMask.NO_DRAWABLES)
         procedure.set_menu_label("数を数える...")
-        procedure.add_menu_path("<Image>/Layer/GPM")              # 印と番号のレイヤーを足す道具は「レイヤー」
+        procedure.add_menu_path("<Image>/Layer/GPM")              # 印と番号のレイヤーを足すツールは「レイヤー」
         procedure.set_documentation("暗いもの・明るいもの・選択範囲の、つながった部分を数えます",
                                     "既定は見るだけ。オフにすると印と番号のレイヤーを足します。", None)
         procedure.set_attribution("GPM", "GPM", "2026")

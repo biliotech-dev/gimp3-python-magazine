@@ -13,7 +13,7 @@ from . import selectai as S
 
 MAX_PIXELS = 1_000_000
 INK = 80
-NOTE = ("結果は目安です。この道具は間取りの清書ではありません。"
+NOTE = ("結果は目安です。このツールは間取りの清書ではありません。"
         "ほぼ水平・垂直の暗い線を、1 画素の直線にそろえただけです。"
         "壁やドアの記号は足しません。最後は、自分の目で確かめてください")
 
@@ -36,7 +36,7 @@ def refuse_real_model(path: Optional[str] = None) -> None:
 
 
 def refuse_plan() -> None:
-    raise AxisSnapError("この道具は、間取りの清書にはなりません。ほぼ水平・垂直の線をそろえるだけです")
+    raise AxisSnapError("このツールは、間取りの清書にはなりません。ほぼ水平・垂直の線をそろえるだけです")
 
 
 def naive_threshold(data: bytes, w: int, h: int, thresh: int = INK) -> bytes:

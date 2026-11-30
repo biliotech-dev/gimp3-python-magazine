@@ -84,7 +84,7 @@ class FrameTime(Gimp.PlugIn):
                                        Gimp.ProcedureSensitivityMask.NO_DRAWABLES)
         procedure.set_image_types("*")
         procedure.set_menu_label("フレームの時間をまとめて決める...")
-        procedure.add_menu_path("<Image>/Image/GPM")       # 画像（レイヤーの名前）を変える道具は「画像」
+        procedure.add_menu_path("<Image>/Image/GPM")       # 画像（レイヤーの名前）を変えるツールは「画像」
         procedure.set_documentation("フレームアニメの各フレームの時間を、レイヤーの名前にまとめて書きます",
                                     "いちばん下のレイヤーが 1 枚目。既定は見るだけです。", None)
         procedure.set_attribution("GPM", "GPM", "2026")

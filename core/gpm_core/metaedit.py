@@ -308,7 +308,7 @@ def iim_records(data: bytes) -> List[tuple]:
                     break
                 rec, ds, size = d[i + 1], d[i + 2], int.from_bytes(d[i + 3:i + 5], "big")
                 if size & 0x8000:
-                    raise MetaEditError("IPTC に長い欄（拡張の長さ）があります。この道具では読めません")
+                    raise MetaEditError("IPTC に長い欄（拡張の長さ）があります。このツールでは読めません")
                 out.append((rec, ds, d[i + 5:i + 5 + size]))
                 i += 5 + size
     return out
@@ -333,7 +333,7 @@ def read_iptc(data: bytes) -> IptcState:
     marks = [v for r, d, v in recs if (r, d) == (1, 90)]
     utf8 = bool(marks) and marks[0] == IPTC_UTF8.encode()
     if marks and not utf8 and any(r == 2 and not v.isascii() for r, d, v in recs):
-        raise MetaEditError("IPTC の文字の決まりが UTF-8 ではありません（1:90 がちがう）。この道具では書きかえません")
+        raise MetaEditError("IPTC の文字の決まりが UTF-8 ではありません（1:90 がちがう）。このツールでは書きかえません")
     values: Dict[str, List[str]] = {}
     legacy: List[str] = []
     guessed: List[str] = []
@@ -341,7 +341,7 @@ def read_iptc(data: bytes) -> IptcState:
         if r != 2 or d in (0, 55, 60) or (d not in IIM_NAMES and v.isascii()):
             continue
         if d not in IIM_NAMES:
-            raise MetaEditError(f"IPTC の欄 2:{d} に英数字以外の文字があります。この道具では書きかえません")
+            raise MetaEditError(f"IPTC の欄 2:{d} に英数字以外の文字があります。このツールでは書きかえません")
         tag = "Iptc.Application2." + IIM_NAMES[d]
         if v.isascii():
             text = v.decode("ascii")

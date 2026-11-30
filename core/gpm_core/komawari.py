@@ -25,13 +25,13 @@ from .safety import check_image_size
 #   同人誌印刷所の金沢印刷「原稿用紙の基本ルール」の投稿サイズ。基本枠 180×270mm は、CLIP STUDIO の公式 TIPS
 #   （持ち込み用漫画原稿）が B4 の原稿用紙の基本枠として「ほとんどの出版社の指定と一致」とする値と同じ。
 # - b5：仕上がり 182×257mm の本。基本枠 150×220mm は、同人誌印刷所オレンジ工房「原稿の作り方」の内枠と同じ。
-# - b4・a4：仕上がり 257×364mm・210×297mm の本。基本枠は、この道具で決めた目安（印刷所や出版社の決まりではない）。
+# - b4・a4：仕上がり 257×364mm・210×297mm の本。基本枠は、このツールで決めた目安（印刷所や出版社の決まりではない）。
 PAPER_KEYS = ("toukou", "b4", "b5", "a4")
 TOUKOU_PAPER, TOUKOU_TRIM, TOUKOU_BLEED = (257.0, 364.0), (220.0, 310.0), 10.0
 INNER = {"toukou": (180.0, 270.0), "b4": (180.0, 270.0), "b5": (150.0, 220.0), "a4": (170.0, 250.0)}
 LABELS = {"toukou": "投稿用（B4 の原稿用紙・仕上がり 220×310mm）", "b4": "B4（仕上がり 257×364mm の本）",
           "b5": "B5（仕上がり 182×257mm の本）", "a4": "A4（仕上がり 210×297mm の本）"}
-INNER_NOTE = {"toukou": "金沢印刷の投稿サイズ", "b5": "オレンジ工房の B5 の内枠", "b4": "この道具の目安", "a4": "この道具の目安"}
+INNER_NOTE = {"toukou": "金沢印刷の投稿サイズ", "b5": "オレンジ工房の B5 の内枠", "b4": "このツールの目安", "a4": "このツールの目安"}
 BLEED = (0.0, 5.0, 3.0)            # 塗り足し（裁ち落とし）の幅の範囲と最初の値（mm）
 SIDE_GAP = (0.0, 15.0, 5.0)        # 左右に並んだコマの間隔
 TIER_GAP = (0.0, 20.0, 9.0)        # 段と段の間隔
@@ -170,7 +170,7 @@ def plan(key: str, dpi: int, rows: str, heights: str = "", bleed_mm: float = BLE
     if len(counts) > 1 and max(counts) > 1 and side >= tier:
         notes.append("注意：左右の間隔が段の間隔より広いと、となりのコマより下のコマへ先に目が行くことがあります")
     if key in ("b4", "a4"):
-        notes.append(f"注意：{LABELS[key]}の基本枠 {iw:g}×{ih:g}mm は、この道具の目安です。入稿先に決まりがあれば、そちらに合わせてください")
+        notes.append(f"注意：{LABELS[key]}の基本枠 {iw:g}×{ih:g}mm は、このツールの目安です。入稿先に決まりがあれば、そちらに合わせてください")
     if bleed == 0:
         notes.append("注意：塗り足しが 0mm です。ページの端まで絵を描くと、切りそろえたときに白い線が出ることがあります")
     return Plan(W, H, dpi, trim, bleed_box, inner, tuple(panels), t, rtl, tuple(notes))

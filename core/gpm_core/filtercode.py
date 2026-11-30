@@ -7,7 +7,7 @@
   （小数・整数・はい/いいえ・選択肢・色）に合わせて変換し、範囲と選択肢を確かめる
   （GIMP 3.2.8 は、範囲の外の数や知らない選択肢を、例外にせず前の値のまま残した。出るのは警告の文だけ）
 - コードに入れる値は repr() で書く。作ったコードは ast で読み直し、決まった形の行だけでできているかを確かめる
-- 作ったコードは、この道具の中では動かさない（exec しない）。試しに使うときは、同じ設定を道具が自分でかける
+- 作ったコードは、このツールの中では動かさない（exec しない）。試しに使うときは、同じ設定をツールが自分でかける
 """
 from __future__ import annotations
 
@@ -98,7 +98,7 @@ def convert(desc: Dict, raw: str):
             raise FilterCodeError(f"{name} は #RRGGBB の形の色です：{raw}")
         return raw.upper()
     else:
-        raise FilterCodeError(f"{name} は、この道具では扱わない型です（{desc.get('gtype', t)}）")
+        raise FilterCodeError(f"{name} は、このツールでは扱わない型です（{desc.get('gtype', t)}）")
     lo, hi = desc.get("min"), desc.get("max")
     if (lo is not None and v < lo) or (hi is not None and v > hi):
         raise FilterCodeError(f"{name} は {fmt_num(lo)}〜{fmt_num(hi)} です：{raw}")

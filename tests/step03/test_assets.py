@@ -102,7 +102,7 @@ check([l.get_name() for l in IMG.get_layers()][0] == "100x100 thumb.png24" and l
       "開いている画像のレイヤーは変えていない")
 menu = list(Gimp.get_pdb().lookup_procedure(PROC).get_menu_paths())
 print(f"    メニューの場所：{menu}")
-check(menu == ["<Image>/File/GPM"], "ファイルを書く道具なので、メニューは「ファイル」")
+check(menu == ["<Image>/File/GPM"], "ファイルを書くツールなので、メニューは「ファイル」")
 
 print("2回目：もう一度書き出す（同じ名前のファイルがある）")
 before = (OUTD / "logo.png").read_bytes()
@@ -178,7 +178,7 @@ p = Path(name)
 print(f"    名前「{name}」")
 print(f"    Path(name).suffix：「{p.suffix}」・stem：「{p.stem}」")
 plan, probs = assetname.plan([("L", name)])
-print(f"    この道具：{[assetname.describe(a, 0, 0).split('（')[0] + '（' + assetname.describe(a, 0, 0).split('（')[1].split('、')[0] + '）' for _, a in plan]}")
+print(f"    このツール：{[assetname.describe(a, 0, 0).split('（')[0] + '（' + assetname.describe(a, 0, 0).split('（')[1].split('、')[0] + '）' for _, a in plan]}")
 check(len(plan) == 2, "「,」で区切ってから 1 つずつ読むと、2 個とも読めた")
 
 print("失敗 2：フォルダの名前を、そのままつないだ")
@@ -186,15 +186,15 @@ base = BASE / "banner-assets"
 naive = Path(os.path.normpath(os.path.join(base, "../../evil.png")))
 print(f"    os.path.join で「../../evil.png」：{naive.relative_to(OUT.parent)}（テストのフォルダから見た場所）")
 print(f"    書き出すフォルダの中か：{'はい' if str(naive).startswith(str(base)) else 'いいえ（外）'}")
-print(f"    この道具：{assetname.parse_token('../../evil.png')[1]}")
+print(f"    このツール：{assetname.parse_token('../../evil.png')[1]}")
 check(not str(naive).startswith(str(base)) and assetname.parse_token("../../evil.png")[0] is None,
-      "そのままつなぐとフォルダの外になる。この道具は書き出さない")
+      "そのままつなぐとフォルダの外になる。このツールは書き出さない")
 
 print("失敗 3：大文字と小文字だけが違う名前を、別のファイルとして数えた")
 names = ["Logo.png", "logo.png"]
 print(f"    そのまま比べると：{len(set(names))} 個・大文字と小文字を同じとみなすと：{len(set(n.casefold() for n in names))} 個")
 plan, probs = assetname.plan([("上のロゴ", "Logo.png"), ("下のロゴ", "logo.png")])
-print(f"    この道具：{probs[0]}")
+print(f"    このツール：{probs[0]}")
 check(len(plan) == 1 and "同じ名前" in probs[0], "大文字と小文字だけが違う名前は、上だけを書き出した")
 
 print("記事の画像：元の画像と、書き出したファイルを並べた")
@@ -234,7 +234,7 @@ shots.mkdir(exist_ok=True)
 d = sheet.duplicate()
 gimp_io.export_image(d, shots / "step03-assets.png", "png")
 d.delete()
-check((shots / "step03-assets.png").exists(), "元の画像と、この道具が書き出したファイルを並べた画像を書き出した")
+check((shots / "step03-assets.png").exists(), "元の画像と、このツールが書き出したファイルを並べた画像を書き出した")
 if os.environ.get("GPM_SAVE_IMAGES"):          # 記事の画像を作り直すときだけ
     shutil.copy2(shots / "step03-assets.png", Path(os.environ["GPM_SAVE_IMAGES"]) / "step03-assets.png")
 sheet.delete()

@@ -124,7 +124,7 @@ class Komawari(Gimp.PlugIn):
                                        Gimp.ProcedureSensitivityMask.NO_DRAWABLES |
                                        Gimp.ProcedureSensitivityMask.NO_IMAGE)
         procedure.set_menu_label("漫画のコマ割り（新しい原稿）...")
-        procedure.add_menu_path("<Image>/File/GPM")         # 新しい画像を作る道具は「ファイル」（DESIGN のメニューの決まり）
+        procedure.add_menu_path("<Image>/File/GPM")         # 新しい画像を作るツールは「ファイル」（DESIGN のメニューの決まり）
         procedure.set_documentation("塗り足しつきの漫画原稿を作り、コマの枠線と、コマごとの選択範囲を作ります",
                                     "コマの番号は右から左・上から下。開いている画像は変えません。ファイルは書きません。", None)
         procedure.set_attribution("GPM", "GPM", "2026")

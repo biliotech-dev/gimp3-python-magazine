@@ -17,7 +17,7 @@ from . import pngio, selectai as S
 MAX_SIDE = S.MAX_SIDE
 MAX_PIXELS = S.MAX_PIXELS
 MAX_SPOT = 4_000  # ステップ4-9：スポット向けの、塗る画素の上限
-NOTE = ("結果は目安です。この道具は AI のモデルを動かしていません。"
+NOTE = ("結果は目安です。このツールは AI のモデルを動かしていません。"
         "周りの画素の色をコピーしただけです。最後は、自分の目で確かめてください")
 
 
@@ -164,7 +164,7 @@ def check_spot(mask: bytes, max_pixels: int = MAX_SPOT, cut: int = 128) -> int:
     if n == 0:
         raise HoleError("塗るところを、先に選択範囲にしてください")
     if n > max_pixels:
-        raise HoleError(f"スポット向けの道具です。塗る画素は {max_pixels:,} までです。大きい範囲は、「周りから塗る」を使ってください")
+        raise HoleError(f"スポット向けのツールです。塗る画素は {max_pixels:,} までです。大きい範囲は、「周りから塗る」を使ってください")
     return n
 
 

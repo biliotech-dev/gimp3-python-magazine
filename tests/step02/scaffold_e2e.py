@@ -67,7 +67,7 @@ def main(argv):
         try:
             scaffold.check_id(bad.plugin_id)
         except scaffold.ScaffoldError as e:
-            print("    この道具は：", e)
+            print("    このツールは：", e)
     finally:
         shutil.rmtree(TMP, ignore_errors=True)
     print("GPM-TEST-OK" if ok else "GPM-TEST-NG")

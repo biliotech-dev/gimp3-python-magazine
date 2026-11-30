@@ -167,14 +167,14 @@ box = E.naive_box(W, H)
 print(f"    四角の先頭：{box[0]}")
 check(box[0] == (0.0, 0.0), "失敗の見本では、キャンバスの四角を返した")
 
-print("失敗 2：トレースの道具を使おうとした")
+print("失敗 2：トレースのツールを使おうとした")
 try:
     E.refuse_lib()
     lref, lmsg = False, ""
 except E.EdgeTraceError as e:
     lref, lmsg = True, str(e)
 print(f"    {lmsg}")
-check(lref and "potrace" in lmsg, "トレースの道具は使わずに断った")
+check(lref and "potrace" in lmsg, "トレースのツールは使わずに断った")
 
 print("失敗 3：不透明な画素がない")
 try:

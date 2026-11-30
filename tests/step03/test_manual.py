@@ -138,7 +138,7 @@ md_line = [l for l in md.splitlines() if "img src" in l][0]
 print(f"    manual.md：{md_line}")
 check("&lt;img src=x onerror=alert\\(1\\)&gt;" in md_line and "\\[ここ\\]\\(javascript:alert\\(1\\)\\)" in md_line
       and "<img" not in md, "Markdown の説明は、HTML にもリンクにもならない形で書いた")
-check(md.splitlines()[0] == "# 写真の書き出し" and "![手順 3](step-03.png)" in md, "見出しと画像のリンクは、道具が決めた名前だけ")
+check(md.splitlines()[0] == "# 写真の書き出し" and "![手順 3](step-03.png)" in md, "見出しと画像のリンクは、ツールが決めた名前だけ")
 
 print("3回目：もう一度書き出す")
 r, folder2, plan = run(mode="write", **common)

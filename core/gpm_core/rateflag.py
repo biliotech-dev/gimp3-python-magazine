@@ -25,7 +25,7 @@ STARS = tuple(range(6))
 COLORS = ("なし", "赤", "黄", "緑", "青", "紫")
 PICKS = ("なし", "採用", "不採用")
 
-NOTE = ("結果は目安です。この道具は写真管理ソフトではありません。"
+NOTE = ("結果は目安です。このツールは写真管理ソフトではありません。"
         "星と色と採用の印を、画像とは別の CSV に書いただけです。"
         "元の画像は変えていません。最後は、自分の目で確かめてください")
 
@@ -35,7 +35,7 @@ class RateFlagError(ValueError):
 
 
 def refuse_catalog() -> None:
-    raise RateFlagError("この道具は、写真管理ソフトにはなりません。星と色と採用の印を、別の表に書くだけです")
+    raise RateFlagError("このツールは、写真管理ソフトにはなりません。星と色と採用の印を、別の表に書くだけです")
 
 
 def naive_write_image(path: str, touched: List[str]) -> None:
@@ -70,7 +70,7 @@ def check_dir(path) -> Path:
     if path is None or str(path).strip() == "":
         raise RateFlagError("保存先のフォルダを選んでください")
     if str(path).lower().startswith(("http://", "https://", "ftp://")):
-        raise RateFlagError("この道具は、ネットの場所には書きません。手元のフォルダを選んでください")
+        raise RateFlagError("このツールは、ネットの場所には書きません。手元のフォルダを選んでください")
     p = Path(path)
     if p.is_symlink() or not p.is_dir():
         raise RateFlagError("保存先は、リンクではない、ふつうのフォルダを選んでください")

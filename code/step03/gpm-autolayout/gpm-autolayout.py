@@ -192,7 +192,7 @@ class AutoLayout(Gimp.PlugIn):
         procedure.set_sensitivity_mask(Gimp.ProcedureSensitivityMask.DRAWABLE | Gimp.ProcedureSensitivityMask.DRAWABLES
                                        | Gimp.ProcedureSensitivityMask.NO_DRAWABLES)
         procedure.set_menu_label("オートレイアウト（帯を文字に合わせる）...")
-        procedure.add_menu_path("<Image>/Image/GPM")              # 開いている画像のレイヤーを動かす道具は「画像」
+        procedure.add_menu_path("<Image>/Image/GPM")              # 開いている画像のレイヤーを動かすツールは「画像」
         procedure.set_documentation("グループの中の帯（ベクターレイヤー）を、文字レイヤーの長さに合わせて伸び縮みさせます",
                                     "既定は見るだけです。帯はベクターレイヤーのままです。", None)
         procedure.set_attribution("GPM", "GPM", "2026")

@@ -13,13 +13,13 @@ from . import selectai as S
 MAX_FILES = 20
 MAX_BYTES = 1_000_000
 HINTS = (b"trainedAlgorithmicMedia", b"digitalSourceType", b"Software")
-NOTE = ("結果は目安です。この道具は箱の種類と未検証の手がかり文字列を並べただけです。"
+NOTE = ("結果は目安です。このツールは箱の種類と未検証の手がかり文字列を並べただけです。"
         "署名は確かめていません。来歴がないことは『人が撮った』の証明にはなりません。"
-        "最後は、自分の目と必要なら専用の確認の道具で確かめてください")
+        "最後は、自分の目と必要なら専用の確認のツールで確かめてください")
 
 
 def refuse_real_model(path: Optional[str] = None) -> None:
-    """AI モデルや有料 API、外部呼び出しはこの道具では動かさない。"""
+    """AI モデルや有料 API、外部呼び出しはこのツールでは動かさない。"""
     S.refuse_real_model(path)
 
 

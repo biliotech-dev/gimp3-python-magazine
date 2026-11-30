@@ -60,14 +60,14 @@ except T.C2pError as e:
 print(f"    {smsg}")
 check(sref and "証明しません" in smsg, "書き込みと署名は断った")
 
-print("失敗 3：外の C2PA の道具を使おうとした")
+print("失敗 3：外の C2PA のツールを使おうとした")
 try:
     T.refuse_lib()
     lref, lmsg = False, ""
 except T.C2pError as e:
     lref, lmsg = True, str(e)
 print(f"    {lmsg}")
-check(lref and "c2pa-python" in lmsg, "外の道具は使わずに断った")
+check(lref and "c2pa-python" in lmsg, "外のツールは使わずに断った")
 
 print("1回目：見るだけ")
 st, n, lines = run(c2pa_file=src / "見本.png", output_folder=dst)

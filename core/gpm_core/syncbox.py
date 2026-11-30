@@ -10,13 +10,13 @@ from typing import Dict, List, Optional
 from . import ledger, safety, text
 from . import selectai as S
 
-NOTE = ("結果は目安です。この道具は Google Drive や Dropbox の API を使いません。"
+NOTE = ("結果は目安です。このツールは Google Drive や Dropbox の API を使いません。"
         "自動の公開共有も上書きもしません。同期フォルダへ出したファイルは同期アプリ経由で他者に見えることがあるため、"
         "書き出す前に中身と個人情報を自分の目で確かめてください")
 
 
 def refuse_real_model(path: Optional[str] = None) -> None:
-    """AI モデルや有料 API、外部呼び出しはこの道具では動かさない。"""
+    """AI モデルや有料 API、外部呼び出しはこのツールでは動かさない。"""
     S.refuse_real_model(path)
 
 

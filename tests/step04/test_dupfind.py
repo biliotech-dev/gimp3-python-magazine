@@ -178,14 +178,14 @@ naive = M.naive_by_name(["a/x.png", "b/x.png", "c/y.png"])
 print(f"    名前だけの組：{naive[0][0]} と {naive[0][1]}")
 check(naive == [["a/x.png", "b/x.png"]], "失敗の見本では、同じ名前だけを組にした")
 
-print("失敗 2：似ているかを出す道具を使おうとした")
+print("失敗 2：似ているかを出すツールを使おうとした")
 try:
     M.refuse_lib()
     msg = ""
 except Exception as e:
     msg = str(e)
 print(f"    {msg}")
-check("imagehash" in msg, "似ているかを出す道具は使わずに断った")
+check("imagehash" in msg, "似ているかを出すツールは使わずに断った")
 
 print("失敗 3：フォルダの直下に PNG がない")
 empty = src / "empty"

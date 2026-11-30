@@ -12,7 +12,7 @@
 
 決まり
 - AI ではない。外部ライブラリ・ネット・外部コマンドは使わない
-- 開いている画像は変えない。値は、この道具が作った形だけを書く
+- 開いている画像は変えない。値は、このツールが作った形だけを書く
 """
 import sys
 from pathlib import Path
@@ -119,7 +119,7 @@ class Css(Gimp.PlugIn):
                                        Gimp.ProcedureSensitivityMask.NO_DRAWABLES)
         procedure.set_image_types("*")
         procedure.set_menu_label("レイヤーから CSS を書き出す...")
-        procedure.add_menu_path("<Image>/File/GPM")        # ファイルを書く道具は「ファイル」（DESIGN のメニューの決まり）
+        procedure.add_menu_path("<Image>/File/GPM")        # ファイルを書くツールは「ファイル」（DESIGN のメニューの決まり）
         procedure.set_documentation("レイヤーの位置・大きさ・色・文字から CSS を作ります",
                                     "既定は見るだけ。書き出すときは、選んだフォルダに上書きせずに書きます。", None)
         procedure.set_attribution("GPM", "GPM", "2026")

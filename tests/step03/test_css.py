@@ -96,7 +96,7 @@ check("background-color: #e67e22;" in block(css, "台") and "background-color" n
 check(len(IMG.get_layers()) == 5 and IMG.get_layers()[0].get_name() == "非表示", "開いている画像は変えていない")
 menu = list(Gimp.get_pdb().lookup_procedure(PROC).get_menu_paths())
 print(f"    メニューの場所：{menu}")
-check(menu == ["<Image>/File/GPM"], "ファイルを書く道具なので、メニューは「ファイル」")
+check(menu == ["<Image>/File/GPM"], "ファイルを書くツールなので、メニューは「ファイル」")
 
 print("2回目：書き出す（2 回）")
 st, lines = run(IMG, preview=False, output_folder=BASE)
@@ -161,16 +161,16 @@ print(f"    レイヤーの名前：「{name}」")
 print(f"    そのまま：.{name} {{")
 first = name.split()[0]
 print(f"    セレクタの 1 つ目「.{first}」は CSS の名前の決まりに合うか：{'はい' if cssgen.IDENT.match(first) else 'いいえ（数字で始まる）'}・空白の後ろの「{name.split()[1]}」は、別の要素の名前として読まれる")
-print(f"    この道具：.{cssgen.class_name(name, {})} {{")
-check(not cssgen.IDENT.match(first) and cssgen.IDENT.match(cssgen.class_name(name, {})), "そのままではセレクタにならない。この道具は決まりに合う名前にした")
+print(f"    このツール：.{cssgen.class_name(name, {})} {{")
+check(not cssgen.IDENT.match(first) and cssgen.IDENT.match(cssgen.class_name(name, {})), "そのままではセレクタにならない。このツールは決まりに合う名前にした")
 
 print("失敗 2：グループの中のレイヤーに、キャンバスからの位置を書いた")
 _ok, gx, gy = grp.get_offsets()
 _ok, bx, by = btn.get_offsets()
 print(f"    グループ「ボタン」の位置：({gx}, {gy})・中の文字「購入する」のキャンバスからの位置：({bx}, {by})")
 print(f"    そのまま書くと：left: {bx}px（親の div の中なので、画面では {gx + bx}px。キャンバスの幅は 400px）")
-print(f"    この道具：left: {bx - gx}px; top: {by - gy}px;")
-check(gx + bx > 400 and "left: 15px;" in block(css, "購入する"), "そのままだと右にはみ出す。この道具はグループからの位置にした")
+print(f"    このツール：left: {bx - gx}px; top: {by - gy}px;")
+check(gx + bx > 400 and "left: 15px;" in block(css, "購入する"), "そのままだと右にはみ出す。このツールはグループからの位置にした")
 
 print("失敗 3：レイヤーの名前を、そのままコメントに入れた")
 evil = rect(IMG, None, "見出し */ body { display: none } /*", 0, 0, 10, 10, "#000000")
@@ -179,11 +179,11 @@ print(f"    そのまま：{naive.splitlines()[0]}")
 print(f"    コメントを除いて残るもの：{' '.join(cssgen.strip_comments(naive).split())}")
 st, lines = run(IMG, [evil], scope="selected")
 mine = "\n".join(lines[1:])
-print(f"    この道具：{[t for t in lines if 'レイヤー「見出し' in t][0].strip()}")
+print(f"    このツール：{[t for t in lines if 'レイヤー「見出し' in t][0].strip()}")
 print(f"    コメントを除いて残るセレクタ：{re.findall(r'[^\s{}]+(?=\s*\{)', cssgen.strip_comments(mine))}")
 check("body" in cssgen.strip_comments(naive) and "body {" not in cssgen.strip_comments(mine)
       and len(re.findall(r"\{", cssgen.strip_comments(mine))) == 1,
-      "そのままだと「body { display: none }」がコメントの外に出る。この道具は「*/」で閉じないようにした")
+      "そのままだと「body { display: none }」がコメントの外に出る。このツールは「*/」で閉じないようにした")
 
 print("記事の画像：左は元のバナー、右は書き出した CSS の数字だけで四角を描き直したもの")
 

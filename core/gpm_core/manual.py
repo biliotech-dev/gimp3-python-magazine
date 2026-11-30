@@ -149,7 +149,7 @@ def render_markdown(title: str, steps: List[Step], images: List[str]) -> str:
     out = [f"# {md_escape(title)}", ""]
     for i, (st, img) in enumerate(zip(steps, images), 1):
         if not re.fullmatch(r"step-\d{2}\.png", img):
-            raise ManualError("画像の名前は、この道具が決めたものだけを書きます")
+            raise ManualError("画像の名前は、このツールが決めたものだけを書きます")
         out += [f"## 手順 {i}", "", f"![手順 {i}]({img})", "", md_escape(st.desc), ""]
     return "\n".join(out)
 

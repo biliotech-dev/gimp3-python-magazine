@@ -66,7 +66,7 @@ check(kinds.count("filter") == 2 and kinds.count("danger") == 2 and kinds.count(
       "5 つのうち移せるのは 2 つだけで、保存と脚本は移せない")
 
 print("失敗 3：.atn を、実行できる脚本に直そうとした")
-print("    公開されている変換の道具の中には、.atn を JavaScript にするものがある")
+print("    公開されている変換のツールの中には、.atn を JavaScript にするものがある")
 check("javaScript" in [c["event"] for c in doc["actions"][0]["commands"]],
       "見本の中に、JavaScript の命令が入っていた（実行したら危険）")
 

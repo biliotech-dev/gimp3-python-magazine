@@ -88,7 +88,7 @@ def check(data: Any) -> Dict[str, Any]:
     if not isinstance(data, dict) or data.get("format") != FORMAT:
         raise CompError("レイヤーカンプのデータではありません")
     if data.get("version") != VERSION or set(data) != {"format", "version", "comps"}:
-        raise CompError("この道具の形と違います（版か項目）")
+        raise CompError("このツールの形と違います（版か項目）")
     comps = data["comps"]
     if not isinstance(comps, list) or len(comps) > MAX_COMPS:
         raise CompError(f"カンプは {MAX_COMPS} 個までです")

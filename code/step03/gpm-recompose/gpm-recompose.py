@@ -160,7 +160,7 @@ class Recompose(Gimp.PlugIn):
         procedure.set_sensitivity_mask(Gimp.ProcedureSensitivityMask.DRAWABLE | Gimp.ProcedureSensitivityMask.DRAWABLES |
                                        Gimp.ProcedureSensitivityMask.NO_DRAWABLES)
         procedure.set_menu_label("比率を変えた画像を作る...")
-        procedure.add_menu_path("<Image>/File/GPM")               # 新しい画像を開く道具は「ファイル」
+        procedure.add_menu_path("<Image>/File/GPM")               # 新しい画像を開くツールは「ファイル」
         procedure.set_documentation("比率ごとに、大事なところを残して切りぬいた（か、まわりを広げた）新しい画像を開きます",
                                     "描き足しはしません。既定は見るだけです。", None)
         procedure.set_attribution("GPM", "GPM", "2026")

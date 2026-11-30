@@ -6,12 +6,12 @@ GIMP 3 と Python で、くり返しの画像作業を自動化するマガジ�
 
 ## どの版を使うか
 
-記事には「この回は `v0.125.2` を使います」のように、タグの名前が書いてあります。
+記事には「この回は `v0.125.3` を使います」のように、タグの名前が書いてあります。
 
 ダウンロードは、そのタグのZIPからにしてください。`main` は、あとから中身が変わることがあります。タグなら、記事を書いたときのコードのままです。
 
-- まとめてダウンロード: https://github.com/biliotech-dev/gimp3-python-magazine/archive/refs/tags/v0.125.2.zip
-- ブラウザで中を見る: https://github.com/biliotech-dev/gimp3-python-magazine/tree/v0.125.2
+- まとめてダウンロード: https://github.com/biliotech-dev/gimp3-python-magazine/archive/refs/tags/v0.125.3.zip
+- ブラウザで中を見る: https://github.com/biliotech-dev/gimp3-python-magazine/tree/v0.125.3
 
 ## フォルダの中身
 
@@ -20,7 +20,7 @@ GIMP 3 と Python で、くり返しの画像作業を自動化するマガジ�
 | `code/step00/` 〜 `code/step05/` | 各回のプラグイン。フォルダの名前は記事に書いてあります |
 | `core/gpm_core/` | どのプラグインも使う共通部品。安全のためのチェックが入っています |
 | `tests/` | 自分のパソコンで動きを確かめるためのテスト |
-| `scripts/vendor_core.py` | 全部のプラグインに `gpm_core` を一度にコピーする道具 |
+| `scripts/vendor_core.py` | 全部のプラグインに `gpm_core` を一度にコピーするツール |
 
 ## プラグインの置き方
 
@@ -47,7 +47,7 @@ plug-ins/
 
 プラグイン用フォルダの場所は、GIMP の「編集 → 設定 → フォルダー → プラグイン」で確かめられます。ステップ0の記事でも説明しています。
 
-ステップ0の Hello プラグインと道具（`code/step00/`）は、`gpm_core` を使いません。そのまま使えます。
+ステップ0の Hello プラグインとツール（`code/step00/`）は、`gpm_core` を使いません。そのまま使えます。
 
 ## 動きを確かめる
 

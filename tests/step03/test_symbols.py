@@ -115,7 +115,7 @@ check(st == OK and sum(1 for t in lines if t.startswith("部品 ")) == 2 and any
       "部品ごとに、どの画像のどのレイヤーで使っているかを出した（グループの中もふくむ）")
 menu = list(Gimp.get_pdb().lookup_procedure(PROC).get_menu_paths())
 print(f"    メニューの場所：{menu}")
-check(menu == ["<Image>/Image/GPM"], "ほかの画像も変える道具なので、メニューは「画像」")
+check(menu == ["<Image>/Image/GPM"], "ほかの画像も変えるツールなので、メニューは「画像」")
 
 print("2回目：部品 2（logo_a.png）を logo_b.png に差し替える。まず見るだけ")
 before = [box(l) for l in (l1, l2, l3, l5, l6)]
@@ -220,7 +220,7 @@ SW = BASE / "sw"
 SW.mkdir()
 src = Path(os.environ["GPM_REPO"], "code/step03/gpm-symbols/gpm-symbols.py").read_text()
 ns = {"__name__": "gpm_symbols_inline"}
-exec(src[:src.index("\nclass Symbols(")], ns)      # 道具の中身を、このテストの中で動かす（set_file の直前に手を入れるため）
+exec(src[:src.index("\nclass Symbols(")], ns)      # ツールの中身を、このテストの中で動かす（set_file の直前に手を入れるため）
 
 
 class FakeProc:

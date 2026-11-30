@@ -101,7 +101,7 @@ check(60 <= n50 <= 200 and "濃さの見本" in lines[2] and "灰色 50% → 黒
 check(screentone.gray_count(mid) == 0, "網点は黒と白だけで、灰色の縁はない（なめらかにしない）")
 menu = list(Gimp.get_pdb().lookup_procedure(PROC).get_menu_paths())
 print(f"    メニューの場所：{menu}")
-check(menu == ["<Image>/Layer/GPM"], "新しいレイヤーを足す道具なので、メニューは「レイヤー」")
+check(menu == ["<Image>/Layer/GPM"], "新しいレイヤーを足すツールなので、メニューは「レイヤー」")
 
 print("2回目：ひし形・線、解像度の低い画像")
 res = []
@@ -179,7 +179,7 @@ for l in (a8, b8):
     raw(i8, l, **screentone.settings(600, 60, 45, "circle"))
 r8 = [alone(i8, l, 110, 10, 80, 100) for l in (a8, b8)]
 row = lambda b: "".join("#" if v < 128 else "." for v in b[40 * 80:40 * 80 + 20])
-print(f"    道具を使わずに newsprint をそのままつけると：左 {row(r8[0])}／右 {row(r8[1])}")
+print(f"    ツールを使わずに newsprint をそのままつけると：左 {row(r8[0])}／右 {row(r8[1])}")
 check(r8[0] != r8[1], "そのままつけると、網点の並びはレイヤーの左上が基準なので、2 枚の点がずれた")
 i7.delete()
 i8.delete()

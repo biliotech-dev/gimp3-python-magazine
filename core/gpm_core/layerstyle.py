@@ -230,7 +230,7 @@ def from_filters(name: str, filters) -> Dict[str, Any]:
             e = {"x": p["x"], "y": p["y"], "blur": p["radius"], "opacity": p["opacity"], "color": p["color"]}
         effects[kind] = {k: (round(v, 3) if isinstance(v, float) else v) for k, v in e.items()}
     if not effects:
-        raise StyleError("このレイヤーには、この道具でかけたスタイルがありません")
+        raise StyleError("このレイヤーには、このツールでかけたスタイルがありません")
     return check({"format": FORMAT, "version": VERSION, "name": name, "effects": effects})
 
 

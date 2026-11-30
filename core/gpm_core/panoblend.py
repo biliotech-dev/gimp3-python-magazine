@@ -14,7 +14,7 @@ from . import selectai as S
 MAX_SIDE = S.MAX_SIDE
 MAX_PIXELS = S.MAX_PIXELS
 MAX_SHIFT = 4000
-NOTE = ("結果は目安です。この道具は自動でつなぎ目を探していません。"
+NOTE = ("結果は目安です。このツールは自動でつなぎ目を探していません。"
         "指定した距離だけずらして、重なったところを混ぜただけです。最後は、自分の目で確かめてください")
 
 
@@ -32,8 +32,8 @@ def refuse_real_model(path: Optional[str] = None) -> None:
 
 
 def refuse_stitcher() -> None:
-    """自動でつなぎ目を探す道具は、この回では使わない。"""
-    raise PanoBlendError("この道具は、自動でつなぎ目を探したり、OpenCV の合成を使ったりしません。ずらす距離は、自分で指定してください")
+    """自動でつなぎ目を探すツールは、この回では使わない。"""
+    raise PanoBlendError("このツールは、自動でつなぎ目を探したり、OpenCV の合成を使ったりしません。ずらす距離は、自分で指定してください")
 
 
 def check_shift(dx: int, dy: int) -> Tuple[int, int]:

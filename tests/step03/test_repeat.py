@@ -115,7 +115,7 @@ check(any("左右の継ぎ目" in t and "目立ちにくい" in t for t in lines
       "端に模様がかからない柄なので、継ぎ目は「目立ちにくい」")
 menu = list(Gimp.get_pdb().lookup_procedure(PROC).get_menu_paths())
 print(f"    メニューの場所：{menu}")
-check(menu == ["<Image>/File/GPM"], "新しい画像を開く道具なので、メニューは「ファイル」")
+check(menu == ["<Image>/File/GPM"], "新しい画像を開くツールなので、メニューは「ファイル」")
 made += [unit, chk]
 
 print("2回目：ハーフブリックと、ふつうの並び")

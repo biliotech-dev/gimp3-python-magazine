@@ -93,7 +93,7 @@ check(st == OK and lines[0].startswith("まだ書き出していません") and 
       and list(DST.iterdir()) == [], "パレットの 3 色と、文字レイヤー 4 枚の大きさを一覧にし、ファイルは書かなかった")
 menu = list(Gimp.get_pdb().lookup_procedure(PROC).get_menu_paths())
 print(f"    メニューの場所：{menu}")
-check(menu == ["<Image>/File/GPM"], "ファイルを書く道具なので、メニューは「ファイル」")
+check(menu == ["<Image>/File/GPM"], "ファイルを書くツールなので、メニューは「ファイル」")
 
 print("2回目：3 つの形で書き出す")
 res = {}

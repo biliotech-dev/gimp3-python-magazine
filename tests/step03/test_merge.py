@@ -100,7 +100,7 @@ missing, _ = merge.match_fields(header, ["名前", "肩書", "写真"])
 print("    見つからない差し込みの名前：", missing)
 check(missing == ["名前"], "先頭の BOM がついたままで、「名前」の列が見つからない")
 header, _rows = merge.read_table(merge.decode_csv(CSV.read_bytes())[0])
-check(header[0] == "名前", "この道具は BOM を外して読む")
+check(header[0] == "名前", "このツールは BOM を外して読む")
 
 print("4回目（失敗2）：長い名前を、そのまま文字レイヤーに入れる")
 d = img.duplicate()
@@ -129,7 +129,7 @@ for row in [rows[0], rows[2]]:
 print("    2 行を書き出したあとのフォルダ：", sorted(p.name for p in NAIVE.iterdir()))
 check(len(list(NAIVE.iterdir())) == 1, "同じ「tanaka」の 2 行目が、1 行目のファイルを上書きした")
 print("    「../x」の行なら：", merge.output_naive(NAIVE, {"f": "../x"}, "f").relative_to(OUT))
-print("    この道具の名前：", merge.output_stem({"f": "../x"}, "f", 7))
+print("    このツールの名前：", merge.output_stem({"f": "../x"}, "f", 7))
 
 print("6回目：信用できない CSV と、使えないテンプレート")
 bad = [

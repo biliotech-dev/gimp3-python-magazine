@@ -74,7 +74,7 @@ def record(procedure, run_mode, image, drawables, config, data):
                 continue
             step, skipped = read_filter(f)
             if skipped:
-                notes.append(f"「{step['title']}」の {'・'.join(skipped)} は、この道具では記録できない型なので、最初の値のままになります")
+                notes.append(f"「{step['title']}」の {'・'.join(skipped)} は、このツールでは記録できない型なので、最初の値のままになります")
             steps.append(step)
         act = action.make_action(g("action-name"), steps)
         text = action.dump(act)

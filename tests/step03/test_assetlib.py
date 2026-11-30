@@ -185,7 +185,7 @@ lay = Gimp.file_load_layer(Gimp.RunMode.NONINTERACTIVE, dst, Gio.File.new_for_pa
 px = pixel(lay, 1, 1)
 print(f"    目次の「file」：{naive_idx[0]['file']} → 開いた絵の色 #{px}（ライブラリの外の private/secret.png は #ff00ff）")
 lay.delete()
-check(px == "ff00ff", "ライブラリの外の絵を読めてしまった。この道具は名前を ID だけで決め、知らない項目のある JSON は読まない（4回目）")
+check(px == "ff00ff", "ライブラリの外の絵を読めてしまった。このツールは名前を ID だけで決め、知らない項目のある JSON は読まない（4回目）")
 
 print("失敗 3：素材の名前で PNG を書いた")
 save_png("#e74c3c", NAIVE / "ロゴ.png")

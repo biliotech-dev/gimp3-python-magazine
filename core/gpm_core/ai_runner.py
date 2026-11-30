@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 biliotech
-"""AI の道具に頼む係（core.ai_runner）。最初の使い道は、背景を消すためのマスク作り（3-4）。
+"""AI のツールに頼む係（core.ai_runner）。最初の使い道は、背景を消すためのマスク作り（3-4）。
 
 決まり（DESIGN.md 7.1・ai_guard.py）：
 - 既定は、本物の AI を呼ばない。手元の「単色の背景」（AI ではない計算）か、テストの偽の相手だけ。

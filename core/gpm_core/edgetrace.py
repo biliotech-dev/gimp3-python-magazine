@@ -3,7 +3,7 @@
 """ステップ4-28：ふちをたどってパスにする（トレースのモデルは使わない。GIMP なしで動く）。
 
 - 不透明な画素の外側のふちを、4 近傍でたどって多角形にする
-- potrace や vtracer などのトレースの道具は使わない。完全なベクターにはならない
+- potrace や vtracer などのトレースのツールは使わない。完全なベクターにはならない
 """
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ MAX_PIXELS = 1_000_000
 MAX_POINTS = P.MAX_POINTS
 Point = Tuple[float, float]
 
-NOTE = ("結果は目安です。この道具はトレースのモデルを動かしていません。"
+NOTE = ("結果は目安です。このツールはトレースのモデルを動かしていません。"
         "不透明な画素のふちを、たどって多角形にしただけです。"
         "完全なベクターにはなりません。最後は、自分の目で確かめてください")
 
@@ -38,7 +38,7 @@ def refuse_real_model(path: Optional[str] = None) -> None:
 
 
 def refuse_lib() -> None:
-    raise EdgeTraceError("この道具は、potrace や vtracer などのトレースの道具を使いません。ふちをたどるだけです")
+    raise EdgeTraceError("このツールは、potrace や vtracer などのトレースのツールを使いません。ふちをたどるだけです")
 
 
 def naive_box(w: int, h: int) -> List[Point]:

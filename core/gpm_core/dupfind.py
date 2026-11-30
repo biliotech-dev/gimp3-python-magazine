@@ -3,7 +3,7 @@
 """ステップ4-32：同じ画素の画像を探す（似ているかのモデルは使わない。GIMP なしで動く）。
 
 - 手元のフォルダの直下にある PNG を、ファイルのハッシュと画素のハッシュで比べる
-- imagehash などの、似ているかを出す道具は使わない。ファイルは消さない
+- imagehash などの、似ているかを出すツールは使わない。ファイルは消さない
 """
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ MAX_FILES = 20
 MAX_BYTES = 1_000_000
 MAX_PIXELS = 1_000_000
 REPORT = "dup-find.csv"
-NOTE = ("結果は目安です。この道具は似ているかのモデルを動かしていません。"
+NOTE = ("結果は目安です。このツールは似ているかのモデルを動かしていません。"
         "手元の PNG の、ファイルの中身と画素が同じかを比べただけです。"
         "似た写真の検索にはなりません。最後は、自分の目で確かめてください")
 
@@ -34,7 +34,7 @@ def refuse_real_model(path: Optional[str] = None) -> None:
 
 
 def refuse_lib() -> None:
-    raise DupFindError("この道具は、imagehash などの、似ているかを出す道具を使いません。同じ画素かを手元で比べます")
+    raise DupFindError("このツールは、imagehash などの、似ているかを出すツールを使いません。同じ画素かを手元で比べます")
 
 
 def naive_by_name(names: List[str]) -> List[List[str]]:

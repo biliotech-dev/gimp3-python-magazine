@@ -15,7 +15,7 @@ from . import selectai as S
 
 MAX_PIXELS = 1_000_000
 MAX_SIDE = 4000
-NOTE = ("結果は目安です。この道具は傾きを探すモデルを動かしていません。"
+NOTE = ("結果は目安です。このツールは傾きを探すモデルを動かしていません。"
         "指定した 4 点が長方形の四隅になるように、画素を移しただけです。"
         "部屋の垂直を自動では出しません。最後は、自分の目で確かめてください")
 
@@ -40,7 +40,7 @@ def refuse_real_model(path: Optional[str] = None) -> None:
 
 
 def refuse_detect() -> None:
-    raise StandUpError("この道具は、直線を探して垂直を出すモデルを使いません。4 点を指定して長方形に立てます")
+    raise StandUpError("このツールは、直線を探して垂直を出すモデルを使いません。4 点を指定して長方形に立てます")
 
 
 def naive_crop(data: bytes, w: int, h: int, quad: Sequence[Point]) -> Tuple[bytes, int, int]:

@@ -10,7 +10,7 @@ from . import selectai as S
 MAX_PIXELS = 1_000_000
 MIN_TILE = 4
 MAX_TILE = 24
-NOTE = ("結果は目安です。この道具は顔や車のナンバーを自動で探しません。"
+NOTE = ("結果は目安です。このツールは顔や車のナンバーを自動で探しません。"
         "人が指定した枠だけをブロックモザイクにしただけです。"
         "枠の外に見落としがないか、また公開してよい画像かを自分の目で確かめてください")
 
@@ -20,7 +20,7 @@ class PlateBlurError(ValueError):
 
 
 def refuse_real_model(path: Optional[str] = None) -> None:
-    """AI モデルや外部呼び出しはこの道具では動かさない。"""
+    """AI モデルや外部呼び出しはこのツールでは動かさない。"""
     S.refuse_real_model(path)
 
 

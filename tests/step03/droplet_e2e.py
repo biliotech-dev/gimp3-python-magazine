@@ -111,7 +111,7 @@ def main(argv):
             if "PWNED" in line or "TypeError" in line:
                 print("   ", short(line.strip()))
         ok &= "PWNED-by-filename" in r.stdout + r.stderr
-        print("    この道具の -b のコード：", repr(droplet_run.BATCH_CODE.splitlines()[-1]))
+        print("    このツールの -b のコード：", repr(droplet_run.BATCH_CODE.splitlines()[-1]))
 
         print("4（失敗2）：.desktop の Exec に、パスをそのまま空白でつないで書く")
         bad = TMP / "my droplets" / "naive.desktop"
@@ -137,7 +137,7 @@ def main(argv):
             for line in said.splitlines():
                 if line.strip() in ("batch done", "batch command executed successfully") or "--quit" in line:
                     print("    止める前に出ていた文：", line.strip())
-        print("    この道具の呼び方の最後：", droplet_run.gimp_command([gimp])[-1],
+        print("    このツールの呼び方の最後：", droplet_run.gimp_command([gimp])[-1],
               f"／上限 {droplet_run.timeout_for(len(NAMES))} 秒（90 + 30×{len(NAMES)}）")
     finally:
         shutil.rmtree(TMP, ignore_errors=True)

@@ -158,7 +158,7 @@ def notes(p: Price, style: str, how: str, note_ratio: float) -> List[str]:
         out.append("税抜価格を大きく出す型です。税抜価格をことさら強調して、税込価格とまちがえさせる表示は、"
                    "総額表示に当たらないことがあります。かっこの中の税込価格も、はっきり読める大きさにしてください")
         if note_ratio < 0.5:
-            out.append(f"かっこの中（税込価格）が、数字の {note_ratio:g} 倍の大きさです。0.5 倍以上をおすすめします（この道具の目安）")
+            out.append(f"かっこの中（税込価格）が、数字の {note_ratio:g} 倍の大きさです。0.5 倍以上をおすすめします（このツールの目安）")
     return out
 
 

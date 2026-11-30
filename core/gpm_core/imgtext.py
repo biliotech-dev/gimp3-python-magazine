@@ -10,7 +10,7 @@ from . import selectai as S
 MAX_PIXELS = 1_000_000
 MAX_BOXES = 40
 MIN_AREA = 8
-NOTE = "結果は目安です。この道具は OCR のモデルを動かしていません。文字は読んでいません。コントラストの塊の位置を四角で出しただけです。最後は、自分の目で確かめて、文字は自分で入れてください"
+NOTE = "結果は目安です。このツールは OCR のモデルを動かしていません。文字は読んでいません。コントラストの塊の位置を四角で出しただけです。最後は、自分の目で確かめて、文字は自分で入れてください"
 
 
 class ImgTextError(ValueError):
@@ -32,7 +32,7 @@ def refuse_real_model(path: Optional[str] = None) -> None:
 
 def refuse_ocr() -> None:
     """文字を読むモデルや、外の OCR は使わない。"""
-    raise ImgTextError("この道具は、OCR のモデルも Tesseract も使いません。文字を読んだり、画像を送ったりしません")
+    raise ImgTextError("このツールは、OCR のモデルも Tesseract も使いません。文字を読んだり、画像を送ったりしません")
 
 
 def naive_would_send(url: str, queued: List[str]) -> None:

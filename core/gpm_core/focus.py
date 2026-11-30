@@ -140,7 +140,7 @@ def focus_mask(data: bytes, w: int, h: int, shift: int = 0, ch: int = 4) -> Tupl
     return mask, {"threshold": t, "selected": sum(1 for m in mask if m) / (w * h)}
 
 
-# ---- 失敗の見本（道具からは呼ばない） ------------------------------------------------
+# ---- 失敗の見本（ツールからは呼ばない） ------------------------------------------------
 
 def focus_mask_naive(data: bytes, w: int, h: int, fixed: float = 20.0, ch: int = 4) -> bytearray:
     """失敗の見本：ならさず、点ごとのラプラシアンを、決まった数で切る。"""

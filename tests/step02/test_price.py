@@ -79,7 +79,7 @@ print("    文字の大きさ（色のついたところ）：", box[2], "x", bo
 
 
 print("    メニュー：", list(Gimp.get_pdb().lookup_procedure(PROC).get_menu_paths()))
-check("<Image>/Layer/GPM" in Gimp.get_pdb().lookup_procedure(PROC).get_menu_paths(), "メニューは「レイヤー」→「GPM」（新しいレイヤーを足す道具）")
+check("<Image>/Layer/GPM" in Gimp.get_pdb().lookup_procedure(PROC).get_menu_paths(), "メニューは「レイヤー」→「GPM」（新しいレイヤーを足すツール）")
 
 print("2回目（失敗1）：小数で 1.1 を掛けると、切り上げで 1 円ずれる。round() は 0.5 を偶数にする")
 for base, how in ((100, "ceil"), (15, "round"), (225, "ceil")):
@@ -89,7 +89,7 @@ for base, how in ((100, "ceil"), (15, "round"), (225, "ceil")):
 check(price.with_tax_naive(100, 10, "ceil") == 111 and price.with_tax(100, 10, "ceil") == 110, "100円の切り上げは 110円（小数だと 111円）")
 check(price.with_tax_naive(15, 10, "round") == 16 and price.with_tax(15, 10, "round") == 17, "16.5円の四捨五入は 17円（round() だと 16円）")
 st, layer, lines, total = run(flyer, price=100, rounding="ceil", x=40, y=180)
-check(st == OK and total == 110, "道具でも 100円の切り上げは 110円")
+check(st == OK and total == 110, "ツールでも 100円の切り上げは 110円")
 
 print("3回目（失敗2）：税込 1,000円 から税抜を出して、もう一度税込にすると 999円")
 st, layer, lines, total = run(flyer, price=1000, entered="total", style="nuki", x=400, y=180)

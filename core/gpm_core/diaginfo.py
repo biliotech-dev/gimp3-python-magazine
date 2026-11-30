@@ -20,7 +20,7 @@ MAX_FILE_BYTES = 1_000_000
 ENV_ALLOW = ("LANG", "LC_ALL", "XDG_CONFIG_HOME", "GIMP3_DIRECTORY", "GPM_AI_ALLOW_REAL_CALLS")
 SECRET_WORDS = ("TOKEN", "KEY", "SECRET", "PASSWORD", "PASSWD", "COOKIE", "AUTH")
 GIMP_VER_RE = re.compile(r"^\d{1,2}\.\d{1,2}\.\d{1,3}$")
-NOTE = ("結果は目安です。この道具は診断メモを自動で送りません。"
+NOTE = ("結果は目安です。このツールは診断メモを自動で送りません。"
         "送る前に全部を自分の目で読み、消したい行があれば消してから渡してください")
 
 
@@ -29,7 +29,7 @@ class DiagInfoError(ValueError):
 
 
 def refuse_real_model(path: Optional[str] = None) -> None:
-    """AI モデルや外部通信はこの道具では動かさない。"""
+    """AI モデルや外部通信はこのツールでは動かさない。"""
     S.refuse_real_model(path)
 
 
@@ -114,7 +114,7 @@ def collect(plugin_dir, gimp_version: str, env: Mapping[str, str],
         if k not in env:
             continue
         if k == "GPM_AI_ALLOW_REAL_CALLS":
-            env_rows.append((k, "立っている（この道具では使わない）"))
+            env_rows.append((k, "立っている（このツールでは使わない）"))
         else:
             v = text.preview(mask_path(str(env[k]), home, user), 80)
             env_rows.append((k, v))

@@ -14,7 +14,7 @@ from . import selectai as S
 MAX_FILES = 20
 MAX_BYTES = 1_000_000
 MIN_EDGE_DEFAULT = 400
-NOTE = ("結果は目安です。この道具は外部の逆画像検索や透かし判定 AI を使いません。"
+NOTE = ("結果は目安です。このツールは外部の逆画像検索や透かし判定 AI を使いません。"
         "画素数・縦横比・半透明画素の有無を並べただけです。利用規約や権利の許諾は、"
         "配布元の契約書と画像の中身を自分の目で確かめてください")
 
@@ -24,7 +24,7 @@ class AssetCheckError(ValueError):
 
 
 def refuse_real_model(path: Optional[str] = None) -> None:
-    """AI モデルや外部画像検索はこの道具では動かさない。"""
+    """AI モデルや外部画像検索はこのツールでは動かさない。"""
     S.refuse_real_model(path)
 
 

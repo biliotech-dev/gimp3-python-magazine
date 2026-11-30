@@ -157,7 +157,7 @@ check(color(IMG, 250, 250) == "#f4d03f" and color(IMG, 105, 105) == "#ffffff" an
 check(sel(IMG) == "(100, 100)-(400, 400)", "選択範囲は変えていない")
 menu = list(Gimp.get_pdb().lookup_procedure(PROC).get_menu_paths())
 print(f"    メニューの場所：{menu}")
-check(menu == ["<Image>/Layer/GPM"], "新しいレイヤーを足す道具なので、メニューは「レイヤー」")
+check(menu == ["<Image>/Layer/GPM"], "新しいレイヤーを足すツールなので、メニューは「レイヤー」")
 
 print("2回目：四角い選択範囲 (450, 100)-(750, 400) に「おさめる」・コピーで")
 IMG.select_rectangle(Gimp.ChannelOps.REPLACE, 450, 100, 300, 300)
@@ -184,7 +184,7 @@ fold = BASE / "folder.png"
 fold.mkdir()
 for label, f in (("文字のファイル", txt), ("リンクのファイル", lnk), ("フォルダ", fold), ("ないファイル", BASE / "nai.png")):
     st, lines = run(IMG, [bg], file=f)
-    who = "GIMP がファイルの引数の確かめで" if st == Gimp.PDBStatusType.CALLING_ERROR else "この道具が"
+    who = "GIMP がファイルの引数の確かめで" if st == Gimp.PDBStatusType.CALLING_ERROR else "このツールが"
     print(f"    {label}（{who}断った）： {lines[0][:60]}")
     check(st != OK, f"{label}は断った")
 fake = BASE / "fake.png"
@@ -332,7 +332,7 @@ d = sc.duplicate()
 gimp_io.export_image(d, shots / "step03-frame-after.png", "png")
 d.delete()
 shutil.copy2(SORA, shots / "step03-frame-before.png")
-check(st == OK and (shots / "step03-frame-after.png").exists(), "はめる前の画像と、はめたあとの画像を書き出した（この道具の本当の出力）")
+check(st == OK and (shots / "step03-frame-after.png").exists(), "はめる前の画像と、はめたあとの画像を書き出した（このツールの本当の出力）")
 if os.environ.get("GPM_SAVE_IMAGES"):          # 記事の画像を作り直すときだけ
     for f in shots.glob("step03-frame-*.png"):
         shutil.copy2(f, Path(os.environ["GPM_SAVE_IMAGES"]) / f.name)

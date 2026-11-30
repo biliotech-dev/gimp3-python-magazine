@@ -187,7 +187,7 @@ class SyncSet(Gimp.PlugIn):
         procedure.set_image_types("*")
         procedure.set_sensitivity_mask(Gimp.ProcedureSensitivityMask.DRAWABLE)
         procedure.set_menu_label("設定をほかの画像に同期...")
-        procedure.add_menu_path("<Image>/Image/GPM")              # ほかの画像を変える道具は「画像」
+        procedure.add_menu_path("<Image>/Image/GPM")              # ほかの画像を変えるツールは「画像」
         procedure.set_documentation("選んだレイヤーのフィルター（あとから直せる形）を、ほかの開いている画像に写します",
                                     "焼きこみません。既定は見るだけです。", None)
         procedure.set_attribution("GPM", "GPM", "2026")

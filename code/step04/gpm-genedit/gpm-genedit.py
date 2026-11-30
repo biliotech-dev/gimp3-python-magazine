@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 biliotech
-"""ステップ4-10：文章で塗る・広げる道具は、この回では使わない（モデルも API も呼ばない）
+"""ステップ4-10：文章で塗る・広げるツールは、この回では使わない（モデルも API も呼ばない）
 
 すること
 - いまの選択範囲の大きさと、入力された文章の長さを見るだけにする
@@ -151,7 +151,7 @@ class Plug(Gimp.PlugIn):
                                     "画像も文章も送りません。キーも読みません。", None)
         procedure.set_attribution("GPM", "GPM", "2026")
         rw = GObject.ParamFlags.READWRITE
-        procedure.add_string_argument("prompt", "文章（この道具は使いません・送りません）", None, "", rw)
+        procedure.add_string_argument("prompt", "文章（このツールは使いません・送りません）", None, "", rw)
         mode = Gimp.Choice.new()
         for i, (k, label) in enumerate(MODES.items()):
             mode.add(k, i, label, "")

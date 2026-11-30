@@ -19,7 +19,7 @@ MAX_ASSETS = 30
 REPO_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9._-]{1,100}$")
 VERSION_RE = re.compile(r"^v?(\d{1,4})\.(\d{1,4})\.(\d{1,4})$")
 SUM_NAMES = ("SHA256SUMS", "SHA256SUMS.txt", "sha256sums.txt")
-NOTE = ("結果は目安です。この道具はネットにつながず、保存済みの JSON を読むだけです。"
+NOTE = ("結果は目安です。このツールはネットにつながず、保存済みの JSON を読むだけです。"
         "ダウンロードや自動の入れ替えはしません。新しい版は配布元のページで中身と SHA256 を確かめてから、自分で入れてください")
 
 
@@ -28,7 +28,7 @@ class UpdCheckError(ValueError):
 
 
 def refuse_real_model(path: Optional[str] = None) -> None:
-    """AI モデルや外部通信はこの道具では動かさない。"""
+    """AI モデルや外部通信はこのツールでは動かさない。"""
     S.refuse_real_model(path)
 
 

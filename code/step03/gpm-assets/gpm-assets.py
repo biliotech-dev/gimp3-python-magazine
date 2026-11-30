@@ -148,7 +148,7 @@ class Assets(Gimp.PlugIn):
                                        Gimp.ProcedureSensitivityMask.NO_DRAWABLES)
         procedure.set_image_types("*")
         procedure.set_menu_label("画像アセットを書き出す...")
-        procedure.add_menu_path("<Image>/File/GPM")        # ファイルを書く道具は「ファイル」（DESIGN のメニューの決まり）
+        procedure.add_menu_path("<Image>/File/GPM")        # ファイルを書くツールは「ファイル」（DESIGN のメニューの決まり）
         procedure.set_documentation("レイヤーの名前に書いた指示どおりに、レイヤーを画像ファイルに書き出します",
                                     "保存した画像の横の「名前-assets」フォルダに書きます。開いている画像は変えません。上書きしません。", None)
         procedure.set_attribution("GPM", "GPM", "2026")

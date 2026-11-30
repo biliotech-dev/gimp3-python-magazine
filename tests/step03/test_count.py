@@ -65,7 +65,7 @@ check("数えた：6 個" in lines[1] and "40 個ははずした" in lines[1] an
       "6 個（硬貨 4・くっついた 2 枚・細い線）。ごみ 40 個ははずし、5 番（くっついた 2 枚）は「くっついているかも」")
 menu = list(Gimp.get_pdb().lookup_procedure(PROC).get_menu_paths())
 print(f"    メニューの場所：{menu}")
-check(menu == ["<Image>/Layer/GPM"], "印と番号のレイヤーを足す道具なので、メニューは「レイヤー」")
+check(menu == ["<Image>/Layer/GPM"], "印と番号のレイヤーを足すツールなので、メニューは「レイヤー」")
 
 print("2回目：印と番号をつける（先に、左上を選んでおく）")
 img.select_rectangle(Gimp.ChannelOps.REPLACE, 0, 0, 50, 30)

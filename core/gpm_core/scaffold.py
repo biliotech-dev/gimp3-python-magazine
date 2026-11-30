@@ -26,7 +26,7 @@ LABEL_MAX = 60
 SUBMENU_MAX = 30
 AUTHOR_MAX = 60
 KINDS = {"file": "<Image>/File", "layer": "<Image>/Layer", "image": "<Image>/Image"}
-KIND_NAMES = {"file": "ファイル（ファイルを書く道具）", "layer": "レイヤー（新しいレイヤーを足す道具）",
+KIND_NAMES = {"file": "ファイル（ファイルを書くツール）", "layer": "レイヤー（新しいレイヤーを足すツール）",
               "image": "画像（ほかの変更・点検）"}
 RESERVED_IDS = {"gimp", "script-fu", "python-eval", "python-console"}
 # Windows でファイル名・フォルダ名に使えない名前（大文字・小文字を問わず、「.」のあとの拡張子があっても同じ）
@@ -135,7 +135,7 @@ def make_spec(plugin_id: str, label: str, kind: str = "image", submenu: str = "M
 PLUGIN_TEMPLATE = '''#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # SPDX-License-Identifier: MIT
-"""GPM のひな形で作ったプラグイン。ここに、何をする道具かを書きます。"""
+"""GPM のひな形で作ったプラグイン。ここに、何をするツールかを書きます。"""
 import sys
 
 import gi

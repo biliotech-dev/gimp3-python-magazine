@@ -133,7 +133,7 @@ class Collage(Gimp.PlugIn):
             return None
         procedure = Gimp.Procedure.new(self, name, Gimp.PDBProcType.PLUGIN, run, None)
         procedure.set_menu_label("写真コラージュ（枠にはめる）...")
-        procedure.add_menu_path("<Image>/File/GPM")              # 新しい画像を開く道具は「ファイル」
+        procedure.add_menu_path("<Image>/File/GPM")              # 新しい画像を開くツールは「ファイル」
         procedure.set_documentation("決まった枠のテンプレートに、フォルダの写真を名前の順にはめた、新しい画像を作ります",
                                     "元の写真は変えません。新しい画像は保存しません。", None)
         procedure.set_attribution("GPM", "GPM", "2026")

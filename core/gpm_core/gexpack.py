@@ -26,7 +26,7 @@ ID_RE = re.compile(r"^[a-z][a-z0-9]*(\.[a-z0-9][a-z0-9-]*){2,5}$")
 VER_RE = re.compile(r"^\d{1,4}\.\d{1,4}\.\d{1,4}$")
 DATE_RE = re.compile(r"^20\d\d-\d\d-\d\d$")
 LICENSES = ("MIT", "GPL-3.0-or-later", "CC0-1.0", "Apache-2.0", "BSD-3-Clause")
-NOTE = ("結果は目安です。この道具は .gex の下書きと SHA256 の控えを作るだけで、GIMP の拡張機能のフォルダへ自動では入れません。"
+NOTE = ("結果は目安です。このツールは .gex の下書きと SHA256 の控えを作るだけで、GIMP の拡張機能のフォルダへ自動では入れません。"
         "GIMP 3.2.8 で .gex のプラグインが動くかは要実機確認です")
 
 
@@ -35,7 +35,7 @@ class GexPackError(ValueError):
 
 
 def refuse_real_model(path: Optional[str] = None) -> None:
-    """AI モデルや外部通信はこの道具では動かさない。"""
+    """AI モデルや外部通信はこのツールでは動かさない。"""
     S.refuse_real_model(path)
 
 

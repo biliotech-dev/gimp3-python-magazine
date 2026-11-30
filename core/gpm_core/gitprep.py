@@ -17,7 +17,7 @@ LFS_SAMPLE = (
     "*.xcf filter=lfs diff=lfs merge=lfs -text\n"
     "*.png filter=lfs diff=lfs merge=lfs -text\n"
 )
-NOTE = ("結果は目安です。この道具は git add・commit・push を実行しません。"
+NOTE = ("結果は目安です。このツールは git add・commit・push を実行しません。"
         "控えの PNG と .gitattributes の見本を手元に出しただけです。"
         "既存の .gitattributes は書き換えません。最後は、自分の目で確かめてください")
 
@@ -27,7 +27,7 @@ class GitPrepError(ValueError):
 
 
 def refuse_real_model(path: Optional[str] = None) -> None:
-    """AI モデルや外部コマンド呼び出しはこの道具では動かさない。"""
+    """AI モデルや外部コマンド呼び出しはこのツールでは動かさない。"""
     S.refuse_real_model(path)
 
 

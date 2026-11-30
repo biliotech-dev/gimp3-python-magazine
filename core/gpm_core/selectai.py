@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 biliotech
-"""ステップ4-2〜4-5：選択の道具の、GIMP なしで動く部分（AI のモデルは動かさない）。
+"""ステップ4-2〜4-5：選択のツールの、GIMP なしで動く部分（AI のモデルは動かさない）。
 
 - 本物の SAM・空の分割・人物の部位のモデルは、この部品では動かない。モデルをその場で取ることも、
   ネットに画像を送ることもない（DESIGN.md 7.1。GPM_AI_ALLOW_REAL_CALLS を立てても、この回の道は開かない）
@@ -18,7 +18,7 @@ from . import ai_guard, pngio
 
 MAX_SIDE = 4096
 MAX_PIXELS = 8_000_000
-NOTE = "結果は目安です。この道具は AI のモデルを動かしていません。最後は、自分の目で選択範囲を確かめてください"
+NOTE = "結果は目安です。このツールは AI のモデルを動かしていません。最後は、自分の目で選択範囲を確かめてください"
 PARTS = ("hair", "skin", "clothes")
 PART_LABELS = {"hair": "髪", "skin": "肌", "clothes": "服"}
 
@@ -35,9 +35,9 @@ def check_size(w: int, h: int) -> None:
 def refuse_real_model(path: Optional[str] = None) -> None:
     """モデルのファイルや URL を渡されても、この回では動かさない（ダウンロードもしない）。"""
     if path:
-        raise SelectError("この道具は、AI のモデルのファイルを使いません。モデルをその場で取ることも、ネットに画像を送ることもありません")
+        raise SelectError("このツールは、AI のモデルのファイルを使いません。モデルをその場で取ることも、ネットに画像を送ることもありません")
     if ai_guard.Budget.from_env(os.environ).real_allowed:
-        raise SelectError("GPM_AI_ALLOW_REAL_CALLS が立っていても、この道具は AI のモデルを呼びません")
+        raise SelectError("GPM_AI_ALLOW_REAL_CALLS が立っていても、このツールは AI のモデルを呼びません")
 
 
 def _idx(w: int, x: int, y: int) -> int:
@@ -318,7 +318,7 @@ def check_local_file(path, label: str = "画像") -> Path:
         raise SelectError(f"置き換える{label}を選んでください")
     text = str(path)
     if text.lower().startswith(("http://", "https://", "ftp://")):
-        raise SelectError("この道具は、ネットの場所からは画像を取りません。手元のファイルを選んでください")
+        raise SelectError("このツールは、ネットの場所からは画像を取りません。手元のファイルを選んでください")
     p = Path(path)
     if p.is_symlink() or not p.is_file():
         raise SelectError(f"置き換える{label}は、リンクではない、ふつうのファイルを選んでください")

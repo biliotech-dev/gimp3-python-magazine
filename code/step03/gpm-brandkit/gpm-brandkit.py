@@ -179,7 +179,7 @@ class BrandKit(Gimp.PlugIn):
         if name == PROC_CHECK:
             procedure = Gimp.ImageProcedure.new(self, name, Gimp.PDBProcType.PLUGIN, check, None)
             procedure.set_menu_label("ブランドキットで確かめる...")
-            procedure.add_menu_path("<Image>/Image/GPM")          # 画像を見る道具。3-17 の入稿前チェックと同じ「画像」
+            procedure.add_menu_path("<Image>/Image/GPM")          # 画像を見るツール。3-17 の入稿前チェックと同じ「画像」
             procedure.set_documentation("文字の色・書体、ベクターレイヤーの色、ロゴのリンクが、ブランドキットから外れていないかを出します",
                                         "画像は変えません。写真やふつうのレイヤーの色は見ません。", None)
         elif name == PROC_PALETTE:

@@ -113,7 +113,7 @@ check(edge[p1.x + p1.w - 1] == 255 and edge[p1.x + p1.w] == 0 and p1.x + p1.w ==
 menu = list(Gimp.get_pdb().lookup_procedure(PROC).get_menu_paths())
 print(f"    メニューの場所：{menu}・開いていた画像のレイヤー {[l.get_name() for l in other.get_layers()]}")
 check(menu == ["<Image>/File/GPM"] and [l.get_name() for l in other.get_layers()] == ["開いていた画像"]
-      and len(Gimp.get_images()) == n_images + 1, "新しい画像を作る道具なので、メニューは「ファイル」。開いていた画像は変えていない")
+      and len(Gimp.get_images()) == n_images + 1, "新しい画像を作るツールなので、メニューは「ファイル」。開いていた画像は変えていない")
 img.delete()
 
 print("2回目：B4・300dpi、段の高さの比 2,1,1、左から右（横書きの本）")
@@ -127,7 +127,7 @@ print(f"    コマ 2 の左端 x={bb[1][0]}・コマ 4 の左端 x={bb[3][0]}・
 check(st == OK and bb[1][0] < bb[3][0] and abs((bb[0][3] - bb[0][1] + 2 * t2) / (bb[1][3] - bb[1][1] + 2 * t2) - 2) < 0.02
       and "左上" in l2[0] and i2.get_width() == round(263 * 300 / 25.4),
       "左から右では、コマ 2 が左。1 段目は 2 段目の約 2 倍の高さ。B4 の基本枠 180×270mm で作った")
-check(any("300dpi" in t and "600dpi" in t for t in l2) and any("この道具の目安" in t for t in l2),
+check(any("300dpi" in t and "600dpi" in t for t in l2) and any("このツールの目安" in t for t in l2),
       "300dpi なので、白黒の漫画原稿は 600dpi 以上が多いと書き、仕上がり B4 の本の基本枠は目安だと書いた")
 i2.delete()
 st, i3, l3 = run(dpi=600, rows="3,3,3", side_gap_mm=9.0, tier_gap_mm=5.0)

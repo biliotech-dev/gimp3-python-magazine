@@ -14,7 +14,7 @@ from . import selectai as S
 MAX_PIXELS = 1_000_000
 MIN_SIDE = 16
 MAX_SIDE = 200
-NOTE = ("結果は目安です。この道具は部屋に自動で置くモデルを動かしていません。"
+NOTE = ("結果は目安です。このツールは部屋に自動で置くモデルを動かしていません。"
         "床の位置は、使う人が指定しています。影は単純な楕円です。"
         "最後は、自分の目で確かめてください")
 
@@ -44,7 +44,7 @@ def refuse_real_model(path: Optional[str] = None) -> None:
 
 
 def refuse_stage() -> None:
-    raise FurnPlaceError("この道具は、部屋に自動で置くモデルではありません。床の位置は、使う人が指定します")
+    raise FurnPlaceError("このツールは、部屋に自動で置くモデルではありません。床の位置は、使う人が指定します")
 
 
 def naive_corner(data: bytes, w: int, h: int, cw: int, ch: int) -> bytes:

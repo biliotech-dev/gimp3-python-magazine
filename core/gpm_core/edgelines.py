@@ -16,7 +16,7 @@ MAX_PIXELS = 1_000_000
 MAX_SIDE = 4000
 MIN_THRESH, MAX_THRESH = 1, 200
 
-NOTE = ("結果は目安です。この道具は線画のモデルを動かしていません。"
+NOTE = ("結果は目安です。このツールは線画のモデルを動かしていません。"
         "明るさの差が大きいところを、線として出しただけです。"
         "きれいな線画への変換ではありません。最後は、自分の目で確かめてください")
 
@@ -47,7 +47,7 @@ def refuse_real_model(path: Optional[str] = None) -> None:
 
 
 def refuse_cv() -> None:
-    raise EdgeLinesError("この道具は、OpenCV などの外の画像ライブラリを使いません。明るさの差を手元で計算します")
+    raise EdgeLinesError("このツールは、OpenCV などの外の画像ライブラリを使いません。明るさの差を手元で計算します")
 
 
 def naive_threshold(data: bytes, w: int, h: int, thresh: int = 128) -> bytes:

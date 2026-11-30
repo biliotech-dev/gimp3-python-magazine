@@ -173,7 +173,7 @@ for kind, (op, keys) in S.GEGL_KEYS.items():
         ok = gmin <= lo and hi <= gmax and back == hi
         if not ok:
             bad_ranges.append(f"{kind}.{field}")
-        print(f"    {kind}.{field}（{op} の {prop}）：この道具 {lo:g}〜{hi:g}・GEGL {gmin:g}〜{gmax:g}・{hi:g} を入れて読むと {back:g}")
+        print(f"    {kind}.{field}（{op} の {prop}）：このツール {lo:g}〜{hi:g}・GEGL {gmin:g}〜{gmax:g}・{hi:g} を入れて読むと {back:g}")
         f.delete()
 img.remove_layer(probe)
 check(not bad_ranges, "どの項目も、GEGL の範囲の中で、いちばん大きい値も入った")
@@ -193,7 +193,7 @@ img.remove_layer(lk)
 print("失敗 1：影を先に、境界線をあとにかけた")
 
 correct = S.plan(S.BUILTIN["headline"])
-for label, order in (("境界線 → 影（この道具）", correct), ("影 → 境界線（逆）", list(reversed(correct)))):
+for label, order in (("境界線 → 影（このツール）", correct), ("影 → 境界線（逆）", list(reversed(correct)))):
     c = shape(img, label)
     for name, op, props in order:
         f = Gimp.DrawableFilter.new(c, op, name)

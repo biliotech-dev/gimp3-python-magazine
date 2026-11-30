@@ -125,7 +125,7 @@ class Tokens(Gimp.PlugIn):
                                        Gimp.ProcedureSensitivityMask.NO_DRAWABLES)
         procedure.set_image_types("*")
         procedure.set_menu_label("デザイントークンを書き出す...")
-        procedure.add_menu_path("<Image>/File/GPM")        # ファイルを書く道具は「ファイル」（DESIGN のメニューの決まり）
+        procedure.add_menu_path("<Image>/File/GPM")        # ファイルを書くツールは「ファイル」（DESIGN のメニューの決まり）
         procedure.set_documentation("パレットの色と文字レイヤーの大きさを、CSS の変数・トークンの JSON・Tailwind の @theme にします",
                                     "既定は見るだけ。書き出すときは、選んだフォルダに上書きせずに書きます。", None)
         procedure.set_attribution("GPM", "GPM", "2026")

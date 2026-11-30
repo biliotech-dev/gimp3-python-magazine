@@ -71,7 +71,7 @@ check(at(top, 2) != at(top, 3), "赤と緑は、別の色のまま（明るさ�
 check(at(top, 5)[3] == 0, "透明なところは、透明なまま")
 paths = list(Gimp.get_pdb().lookup_procedure(PROC).get_menu_paths())
 print(f"    メニューの場所：{paths}")
-check(paths == ["<Image>/Layer/GPM"], "新しいレイヤーを足す道具なので、メニューは「レイヤー」")
+check(paths == ["<Image>/Layer/GPM"], "新しいレイヤーを足すツールなので、メニューは「レイヤー」")
 
 print("2回目：墨＋好きな色（#2a7f3c）、インキ 2 の濃さ 50")
 st, lines = run(img, lay, inks="custom", custom_ink="#2a7f3c", strength=50)
@@ -166,7 +166,7 @@ d1 = sc.duplicate()
 gimp_io.export_image(d1, shots / "step03-duotone-after.png", "png")
 d1.delete()
 print("   ", lines[0])
-check(st == OK and (shots / "step03-duotone-after.png").exists(), "前とあとの画像を 2 枚書き出した（600×400、この道具の本当の出力）")
+check(st == OK and (shots / "step03-duotone-after.png").exists(), "前とあとの画像を 2 枚書き出した（600×400、このツールの本当の出力）")
 if os.environ.get("GPM_SAVE_IMAGES"):          # 記事の画像を作り直すときだけ（例：GPM_SAVE_IMAGES=docs/images）
     for f in shots.glob("step03-duotone-*.png"):
         shutil.copy2(f, Path(os.environ["GPM_SAVE_IMAGES"]) / f.name)

@@ -20,7 +20,7 @@ MAX_PIXELS = 1_000_000
 MAX_SIDE = 200
 MIN_SIDE = 16
 CORNERS = {"tl": "左上", "tr": "右上", "bl": "左下", "br": "右下"}
-NOTE = ("結果は目安です。この道具は別ウィンドウを開きません。"
+NOTE = ("結果は目安です。このツールは別ウィンドウを開きません。"
         "手元の画像を小さくして、四隅のどれかに置いただけです。"
         "最後は、自分の目で確かめてください")
 
@@ -62,7 +62,7 @@ def refuse_real_model(path: Optional[str] = None) -> None:
 
 
 def refuse_window() -> None:
-    raise RefPlaceError("この道具は、別ウィンドウにはなりません。小さくして、四隅のどれかに置きます")
+    raise RefPlaceError("このツールは、別ウィンドウにはなりません。小さくして、四隅のどれかに置きます")
 
 
 def naive_window(opened: List[str]) -> None:

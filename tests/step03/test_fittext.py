@@ -224,7 +224,7 @@ Gimp.Selection.none(sc)
 d1 = sc.duplicate()
 gimp_io.export_image(d1, shots / "step03-fittext-after.png", "png")
 d1.delete()
-check(st == OK and (shots / "step03-fittext-after.png").exists(), "前とあとの画像を 2 枚書き出した（800×400、この道具の本当の出力）")
+check(st == OK and (shots / "step03-fittext-after.png").exists(), "前とあとの画像を 2 枚書き出した（800×400、このツールの本当の出力）")
 if os.environ.get("GPM_SAVE_IMAGES"):          # 記事の画像を作り直すときだけ
     for f in shots.glob("step03-fittext-*.png"):
         shutil.copy2(f, Path(os.environ["GPM_SAVE_IMAGES"]) / f.name)

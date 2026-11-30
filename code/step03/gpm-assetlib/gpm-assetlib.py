@@ -142,14 +142,14 @@ class AssetLib(Gimp.PlugIn):
         if name == PROC_ADD:
             procedure = Gimp.ImageProcedure.new(self, name, Gimp.PDBProcType.PLUGIN, add, None)
             procedure.set_menu_label("素材ライブラリに登録...")
-            procedure.add_menu_path("<Image>/File/GPM")           # ファイルを書く道具は「ファイル」
+            procedure.add_menu_path("<Image>/File/GPM")           # ファイルを書くツールは「ファイル」
             procedure.set_documentation("選んだレイヤーを PNG にして、素材ライブラリのフォルダに登録します",
                                         "上書きしません。既定は見るだけ。ネットにはつながりません。", None)
             procedure.set_sensitivity_mask(Gimp.ProcedureSensitivityMask.DRAWABLE)
         elif name == PROC_PLACE:
             procedure = Gimp.ImageProcedure.new(self, name, Gimp.PDBProcType.PLUGIN, place, None)
             procedure.set_menu_label("素材ライブラリから置く...")
-            procedure.add_menu_path("<Image>/Layer/GPM")          # レイヤーを足す道具は「レイヤー」
+            procedure.add_menu_path("<Image>/Layer/GPM")          # レイヤーを足すツールは「レイヤー」
             procedure.set_documentation("素材ライブラリから名前かタグで探して、新しいレイヤーとして置きます",
                                         "既定は見るだけ。置く前に PNG の中身を確かめます。", None)
             procedure.set_sensitivity_mask(Gimp.ProcedureSensitivityMask.DRAWABLE | Gimp.ProcedureSensitivityMask.DRAWABLES |

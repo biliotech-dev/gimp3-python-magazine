@@ -20,7 +20,7 @@ CMDS = {
     "灰色にする": "gray",
 }
 
-NOTE = ("結果は目安です。この道具は文章のモデルを動かしていません。"
+NOTE = ("結果は目安です。このツールは文章のモデルを動かしていません。"
         "決まった短い命令だけを、手元で処理しただけです。"
         "最後は、自分の目で確かめてください")
 
@@ -44,7 +44,7 @@ def refuse_real_model(path: Optional[str] = None) -> None:
 
 
 def refuse_api() -> None:
-    raise ShortCmdError("この道具は、文章のモデルにも、外の API にも、指示を送りません。決まった短い命令だけを手元で処理します")
+    raise ShortCmdError("このツールは、文章のモデルにも、外の API にも、指示を送りません。決まった短い命令だけを手元で処理します")
 
 
 def naive_eval(text: str, executed: List[str]) -> None:

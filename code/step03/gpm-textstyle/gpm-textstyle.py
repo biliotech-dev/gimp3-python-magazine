@@ -192,13 +192,13 @@ class TextStyle(Gimp.PlugIn):
         if name == PROC_APPLY:
             procedure = Gimp.ImageProcedure.new(self, name, Gimp.PDBProcType.PLUGIN, apply, None)
             procedure.set_menu_label("文字のスタイルをかける...")
-            procedure.add_menu_path("<Image>/Image/GPM")          # 開いている画像を変える道具は「画像」
+            procedure.add_menu_path("<Image>/Image/GPM")          # 開いている画像を変えるツールは「画像」
             procedure.set_documentation("フォント・大きさ・色などの組み合わせを、たくさんの文字レイヤーに 1 回でかけます",
                                         "一部だけ書式を変えた文字と、中身をロックした文字は飛ばします。", None)
         elif name == PROC_SAVE:
             procedure = Gimp.ImageProcedure.new(self, name, Gimp.PDBProcType.PLUGIN, save, None)
             procedure.set_menu_label("文字のスタイルを保存する...")
-            procedure.add_menu_path("<Image>/File/GPM")           # ファイルを書く道具は「ファイル」
+            procedure.add_menu_path("<Image>/File/GPM")           # ファイルを書くツールは「ファイル」
             procedure.set_documentation("文字レイヤーのスタイルを、JSON のファイルに書きます", "上書きしません。", None)
         else:
             return None

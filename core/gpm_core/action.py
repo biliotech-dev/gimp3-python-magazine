@@ -222,7 +222,7 @@ def check_value(where: str, desc: Mapping[str, Any], v: Any):
         if not isinstance(v, str) or not COLOR_RE.fullmatch(v.upper()):
             raise ActionError(f"{where}：{k} は #RRGGBBAA の形の色で書いてください")
         return v.upper()
-    raise ActionError(f"{where}：{k} は、この道具では扱わない型です")
+    raise ActionError(f"{where}：{k} は、このツールでは扱わない型です")
 
 
 def _num(v) -> str:

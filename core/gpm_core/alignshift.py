@@ -9,7 +9,7 @@ from . import selectai as S
 
 MAX_PIXELS = 1_000_000
 MAX_SEARCH = 20
-NOTE = "結果は目安です。この道具は特徴点のモデルを動かしていません。回転や大きさの違いは扱いません。明るさの差の合計がいちばん小さい平行移動だけを探しただけです。最後は、自分の目で確かめてください"
+NOTE = "結果は目安です。このツールは特徴点のモデルを動かしていません。回転や大きさの違いは扱いません。明るさの差の合計がいちばん小さい平行移動だけを探しただけです。最後は、自分の目で確かめてください"
 
 
 class AlignShiftError(ValueError):
@@ -30,8 +30,8 @@ def refuse_real_model(path: Optional[str] = None) -> None:
 
 
 def refuse_features() -> None:
-    """特徴点で合わせる道具は、この回では使わない。"""
-    raise AlignShiftError("この道具は、特徴点のモデルや OpenCV の位置合わせを使いません。平行移動だけを、明るさの差の合計から探します")
+    """特徴点で合わせるツールは、この回では使わない。"""
+    raise AlignShiftError("このツールは、特徴点のモデルや OpenCV の位置合わせを使いません。平行移動だけを、明るさの差の合計から探します")
 
 
 def _gray(data: bytes, w: int, h: int) -> list:

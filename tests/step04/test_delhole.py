@@ -162,7 +162,7 @@ print(f"    {msg}")
 check(refused and "モデル" in msg, "影のモデルの URL を渡しても、取らずに断った")
 
 print("失敗 3：関連するものも消える、と約束しようとした")
-print("    この道具は、影や反射を自動では探さない")
+print("    このツールは、影や反射を自動では探さない")
 check("影" in Path(os.environ["GPM_REPO"], "code/step04/gpm-delhole/gpm-delhole.py").read_text(encoding="utf-8"),
       "プラグインの説明に、影は自動では探さないと書いてある")
 

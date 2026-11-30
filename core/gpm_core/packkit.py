@@ -21,7 +21,7 @@ MAX_ZIP_MEMBERS = 200
 ALLOWED_EXTS = frozenset({".gbr", ".pat", ".gpl", ".png", ".txt"})
 BLOCKED_LICENSES = ("gpl", "agpl")
 TRADEMARK_WORDS = ("photoshop", "adobe", "gimp公式")
-NOTE = ("結果は目安です。この道具は価格や販売の設定を扱いません。"
+NOTE = ("結果は目安です。このツールは価格や販売の設定を扱いません。"
         "素材の著作権・商標・ライセンスは配布前に自分の目で確かめてください")
 
 
@@ -30,7 +30,7 @@ class PackKitError(ValueError):
 
 
 def refuse_real_model(path: Optional[str] = None) -> None:
-    """AI モデルや外部通信はこの道具では動かさない。"""
+    """AI モデルや外部通信はこのツールでは動かさない。"""
     S.refuse_real_model(path)
 
 

@@ -13,7 +13,7 @@ from . import selectai as S
 MAX_PIXELS = 1_000_000
 MAX_POINTS = 400
 OPS = ("union", "subtract", "intersect")
-NOTE = "結果は目安です。この道具は外の演算ライブラリを使っていません。パスを画素のマスクに塗って演算し、ふちを多角形に戻しただけです。完全なベクター演算ではありません。最後は、自分の目で確かめてください"
+NOTE = "結果は目安です。このツールは外の演算ライブラリを使っていません。パスを画素のマスクに塗って演算し、ふちを多角形に戻しただけです。完全なベクター演算ではありません。最後は、自分の目で確かめてください"
 
 Point = Tuple[float, float]
 Poly = List[Point]
@@ -42,7 +42,7 @@ def check_poly(poly: Sequence[Point], label: str = "パス") -> Poly:
 
 
 def refuse_lib() -> None:
-    raise PathBoolError("この道具は、shapely や pyclipper などの外の演算ライブラリを使いません")
+    raise PathBoolError("このツールは、shapely や pyclipper などの外の演算ライブラリを使いません")
 
 
 def refuse_real_model(path: Optional[str] = None) -> None:

@@ -141,7 +141,7 @@ check("map.png → 04_map.png（位置情報あり）" in plan, "PNG の XMP（�
 print("10回目：位置情報を消してコピー（JPEG だけ）")
 st, n, ready, plan, err = run(input_folder=xin, output_folder=xout, template="{n:2}_{name}", strip_location=True)
 show(plan)
-check(not ready and "map.png → 作れない：位置情報を消せるのは JPEG だけです（ほかの形式は 1-1 の道具で書き出してください）" in plan,
+check(not ready and "map.png → 作れない：位置情報を消せるのは JPEG だけです（ほかの形式は 1-1 のツールで書き出してください）" in plan,
       "PNG は消せないので、計画の段階で止めた")
 (xin / "map.png").unlink()
 xbefore = digest_tree(xin)

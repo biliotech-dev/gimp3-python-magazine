@@ -86,7 +86,7 @@ centers = [look(im, x + w // 2, y + h // 2) for x, y, w, h in want]
 print(f"    枠の真ん中の色：{centers}")
 check(all(c == "#000000" for c in centers), "横長・縦長・正方形・とても横長のどれも、写真の真ん中（黒い点）が枠の真ん中に来た")
 print("    メニューの場所：" + str(Gimp.get_pdb().lookup_procedure(PROC).get_menu_paths()))
-check(Gimp.get_pdb().lookup_procedure(PROC).get_menu_paths() == ["<Image>/File/GPM"], "新しい画像を開く道具なので、メニューは「ファイル」")
+check(Gimp.get_pdb().lookup_procedure(PROC).get_menu_paths() == ["<Image>/File/GPM"], "新しい画像を開くツールなので、メニューは「ファイル」")
 im1 = im
 
 print("2回目：左に大きく 1 枚・右に 2 枚（3 枠）・全部見せる")

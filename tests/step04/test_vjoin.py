@@ -174,14 +174,14 @@ naive, nw, nh = M.naive_stack([(top, W, H), (bot, W, H)])
 print(f"    そのままの高さ：{nh}")
 check(nh == 48, "失敗の見本では、重なりを除かず 48 画素の高さにした")
 
-print("失敗 2：つなぎ合わせの道具を使おうとした")
+print("失敗 2：つなぎ合わせのツールを使おうとした")
 try:
     M.refuse_lib()
     msg = ""
 except Exception as e:
     msg = str(e)
 print(f"    {msg}")
-check("Stitcher" in msg, "つなぎ合わせの道具は使わずに断った")
+check("Stitcher" in msg, "つなぎ合わせのツールは使わずに断った")
 
 print("失敗 3：1 枚だけでつなごうとした")
 try:

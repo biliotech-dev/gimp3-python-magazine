@@ -12,7 +12,7 @@ OK = Gimp.PDBStatusType.SUCCESS
 ERR = Gimp.PDBStatusType.EXECUTION_ERROR
 PNG = OUT / "cvd_png"
 PNG.mkdir()
-TAB = {"赤": "#D62728", "緑": "#2CA02C", "橙": "#FF7F0E", "青": "#1F77B4"}   # グラフの道具でよく使われる 4 色
+TAB = {"赤": "#D62728", "緑": "#2CA02C", "橙": "#FF7F0E", "青": "#1F77B4"}   # グラフのツールでよく使われる 4 色
 
 
 def run(image, **props):

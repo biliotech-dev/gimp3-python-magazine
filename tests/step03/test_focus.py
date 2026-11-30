@@ -85,7 +85,7 @@ print(f"    暗い写真（明るさ 15%）を決まった数で：{pct(focus.co
 dimg = Gimp.Image.new(W, H, Gimp.ImageBaseType.RGB)
 dl = as_layer(dimg, dark, "暗い写真", OUT / "dark.png")
 st, lines = run(dimg, dl)
-print("    この道具で：", lines[0], f"／真ん中 {SEL(dimg, CX, CY)}、左上 {SEL(dimg, 20, 20)}")
+print("    このツールで：", lines[0], f"／真ん中 {SEL(dimg, CX, CY)}、左上 {SEL(dimg, 20, 20)}")
 check(focus.coverage(m2, W, BOX)[0] == 0 and st == OK and SEL(dimg, CX, CY) == 255,
       "決まった数だと暗い写真で何も選ばれない。写真ごとに決めると選べる")
 dimg.delete()

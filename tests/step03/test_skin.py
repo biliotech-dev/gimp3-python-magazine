@@ -186,7 +186,7 @@ print(f"    もとに戻すと、違う画素 {d8[0]} 個（いちばん大き�
 print("    瞳の白い点の赤：" + "、".join(f"{r[y * W + x]} → {back[y * W + x]}" for x, y in spots))
 lo, hi = skin.separate(r, W, H, 3)
 d32 = skin.count_diff(r, [int(round(lo[i] + hi[i])) for i in range(W * H)])
-print(f"    この道具（模様を整数のまま持つ）：違う画素 {d32[0]} 個")
+print(f"    このツール（模様を整数のまま持つ）：違う画素 {d32[0]} 個")
 
 print("失敗 3：画像を全部選んで、肌の色だけで決めた")
 Gimp.Selection.all(img)

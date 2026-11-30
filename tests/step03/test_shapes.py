@@ -67,7 +67,7 @@ def opaque_box(layer):
 
 
 def vec(img, trips, fill, name):
-    """この道具と同じ手順で、点の並びからベクターレイヤーを作る（比べる図の「まちがった作り方」の側に使う）。"""
+    """このツールと同じ手順で、点の並びからベクターレイヤーを作る（比べる図の「まちがった作り方」の側に使う）。"""
     path = Gimp.Path.new(img, name)
     path.stroke_new_from_points(Gimp.PathStrokeType.BEZIER, shapes.flatten(trips), True)
     img.insert_path(path, None, 0)
@@ -138,7 +138,7 @@ check(star.get_path() is not None and paths == ["GPM 星"], "形はパスとし�
 check(sel(IMG) == "(100, 50)-(300, 250)", "選択範囲は変えていない")
 menu = list(Gimp.get_pdb().lookup_procedure(PROC).get_menu_paths())
 print(f"    メニューの場所：{menu}")
-check(menu == ["<Image>/Layer/GPM"], "新しいレイヤーを足す道具なので、メニューは「レイヤー」")
+check(menu == ["<Image>/Layer/GPM"], "新しいレイヤーを足すツールなので、メニューは「レイヤー」")
 
 print("2回目：角丸長方形（丸み 25%・線 4px）・六角形・上向きの矢印")
 IMG.select_rectangle(Gimp.ChannelOps.REPLACE, 350, 50, 200, 120)
@@ -179,7 +179,7 @@ check(len(IMG.get_layers()) == n0 and len(IMG.get_paths()) == 0, "断ったと�
 cfg = Gimp.get_pdb().lookup_procedure(PROC).create_config()
 cfg.set_property("points", 2)
 print(f"    角の数の欄に 2 を入れて読み返すと：{cfg.get_property('points')}")
-check(cfg.get_property("points") == 5, "角の数 2 は、設定の欄に入らなかった（この道具の 3〜100 の確かめは単体テスト）")
+check(cfg.get_property("points") == 5, "角の数 2 は、設定の欄に入らなかった（このツールの 3〜100 の確かめは単体テスト）")
 IMG.delete()
 
 print("失敗 1：最初の頂点を 0°（右）に置いた")
@@ -189,7 +189,7 @@ for deg in (0.0, -90.0):
     tp = shapes.top_point(t)
     print(f"    最初の頂点 {deg:g}°：いちばん上の点 ({tp[0]:.1f}, {tp[1]:.1f})")
 check(abs(shapes.top_point(shapes.star(b, 5, 38, start_deg=-90.0))[0] - 200) < 0.01, "-90° から始めると、先が真上の真ん中に来る")
-print("    比べる図：左は 0° から作った星（この道具と同じ手順で）、右はこの道具の星。灰色の線は、四角の上の端と真ん中")
+print("    比べる図：左は 0° から作った星（このツールと同じ手順で）、右はこのツールの星。灰色の線は、四角の上の端と真ん中")
 IMG, bg = scene(600, 320)
 guide(IMG, bg, [(40, 60, 220, 1), (340, 60, 220, 1), (150, 50, 1, 230), (450, 50, 1, 230)])
 left = vec(IMG, shapes.star((50.0, 60.0, 250.0, 260.0), 5, 38, start_deg=0.0), "#e8a33d", "0° から")
@@ -198,7 +198,7 @@ st, lines = run(IMG, [bg])
 right = IMG.get_layers()[-2]
 Gimp.Selection.none(IMG)
 caption(IMG, "0° から（傾く）", 85, 275)
-caption(IMG, "-90° から（この道具）", 360, 275)
+caption(IMG, "-90° から（このツール）", 360, 275)
 print(f"    左の星のいちばん上 y={opaque_box(left)[1]}・右の星のいちばん上 y={opaque_box(right)[1]}（四角の上の端は y=60）")
 f = save_shot(IMG, "step03-shapes-start.png")
 check(st == OK and opaque_box(left)[1] > opaque_box(right)[1] + 3 and f.exists(),
@@ -209,7 +209,7 @@ print("失敗 2：角の丸みのハンドルを、半径と同じ長さにし�
 for name, k in (("半径と同じ（1.0）", 1.0), ("半径の半分（0.5）", 0.5), ("KAPPA（0.5523）", shapes.KAPPA)):
     print(f"    半径 50px・ハンドル {name}：円からのずれ {shapes.arc_error(50, k):.2f}px")
 check(shapes.arc_error(50, shapes.KAPPA) < 0.05 < 1 < shapes.arc_error(50, 1.0), "KAPPA だと、円からのずれが 0.05px より小さい")
-print("    比べる図：200×200 の四角に丸み 50%（円になるはず）。左はハンドル 1.0、右はこの道具（KAPPA）。赤い線は本当の円")
+print("    比べる図：200×200 の四角に丸み 50%（円になるはず）。左はハンドル 1.0、右はこのツール（KAPPA）。赤い線は本当の円")
 IMG, bg = scene(600, 320)
 left = vec(IMG, shapes.rounded_rect((50.0, 50.0, 250.0, 250.0), 50, kappa=1.0), "#2e86c1", "ハンドル 1.0")
 IMG.select_rectangle(Gimp.ChannelOps.REPLACE, 350, 50, 200, 200)
@@ -228,7 +228,7 @@ for x0 in (50, 350):
 Gimp.context_pop()
 Gimp.Selection.none(IMG)
 caption(IMG, "ハンドル 1.0（ふくらむ）", 55, 275)
-caption(IMG, "KAPPA 0.5523（この道具）", 345, 275)
+caption(IMG, "KAPPA 0.5523（このツール）", 345, 275)
 lb, rb = at(left, 228, 228), at(right, 528, 228)
 print(f"    斜め 45° の円の少し外 (228, 228)：左 {'塗りあり' if lb[3] > 128 else '塗りなし'}・右 (528, 228)：{'塗りあり' if rb[3] > 128 else '塗りなし'}")
 f = save_shot(IMG, "step03-shapes-kappa.png")
@@ -249,9 +249,9 @@ print(f"    そのまま：線 {raw.get_enable_stroke()}・太さ {raw.get_strok
 IMG.select_rectangle(Gimp.ChannelOps.REPLACE, 250, 50, 150, 100)
 st, lines = run(IMG, [bg], shape="rounded", radius=0)
 mine = IMG.get_layers()[-2]
-print(f"    この道具：線 {mine.get_enable_stroke()}・大きさ {mine.get_width()}×{mine.get_height()}")
+print(f"    このツール：線 {mine.get_enable_stroke()}・大きさ {mine.get_width()}×{mine.get_height()}")
 check(raw.get_enable_stroke() and (raw.get_width(), raw.get_height()) != (150, 100) and not mine.get_enable_stroke(),
-      "そのままだと線がついて大きさが変わる。この道具は線を切る")
+      "そのままだと線がついて大きさが変わる。このツールは線を切る")
 Gimp.context_push()
 Gimp.context_set_foreground(Gegl.Color.new("#0000ff"))
 Gimp.context_set_background(Gegl.Color.new("#00ff00"))
@@ -281,7 +281,7 @@ shots.mkdir(exist_ok=True)
 d = sc.duplicate()
 gimp_io.export_image(d, shots / "step03-shapes.png", "png")
 d.delete()
-check(st == OK and (shots / "step03-shapes.png").exists(), "4 つの形を並べた画像を書き出した（800×300、この道具の本当の出力）")
+check(st == OK and (shots / "step03-shapes.png").exists(), "4 つの形を並べた画像を書き出した（800×300、このツールの本当の出力）")
 if os.environ.get("GPM_SAVE_IMAGES"):          # 記事の画像を作り直すときだけ
     shutil.copy2(shots / "step03-shapes.png", Path(os.environ["GPM_SAVE_IMAGES"]) / "step03-shapes.png")
 sc.delete()
